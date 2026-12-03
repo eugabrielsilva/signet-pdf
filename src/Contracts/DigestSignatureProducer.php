@@ -17,7 +17,7 @@ use LSNepomuceno\Signet\Exceptions\SignatureTransportException;
  * which for a large document is a second copy of nearly the whole file held
  * while the CMS is assembled. Peak memory is what decides the largest document
  * this package can sign at all, and that copy is a whole multiple of it
- * ([#48](https://github.com/lsnepomuceno/signet-pdf/issues/48)).
+ * ([#48](https://github.com/eugabrielsilva/signet-pdf/issues/48)).
  *
  * Nothing about CAdES needs the content: the signed attributes carry the
  * document's **digest**, and a digest can be computed a chunk at a time. The

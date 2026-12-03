@@ -11,7 +11,7 @@
 ## Reporting a vulnerability
 
 **Please do not open a public issue.** Use GitHub's private reporting, under
-[Security → Report a vulnerability](https://github.com/lsnepomuceno/signet-pdf/security/advisories/new),
+[Security → Report a vulnerability](https://github.com/eugabrielsilva/signet-pdf/security/advisories/new),
 which reaches the maintainer without disclosing anything.
 
 Include what you have: the version, a document or certificate that reproduces

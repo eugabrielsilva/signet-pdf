@@ -14,7 +14,7 @@ most Brazilian applications have. A certificate in the cloud (BirdID, NeoID,
 VidaaS and the rest), an A3 token or a smart card through PKCS#11, a cloud KMS:
 **not one of them assembles CMS**. Every one of them takes bytes, or a digest of
 them, and returns a raw signature. So the useful seam is one level deeper, and
-[#59](https://github.com/lsnepomuceno/signet-pdf/issues/59) is where that was
+[#59](https://github.com/eugabrielsilva/signet-pdf/issues/59) is where that was
 written down.
 
 The obstacle was never the design. `Signing\Cades\CadesBuilder` delegates the

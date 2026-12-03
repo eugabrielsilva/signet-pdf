@@ -31,7 +31,7 @@ had two defensible answers from the project's own documents: a minor, on the
 strength of a practice this repository had never had, or a major, on the
 strength of the rule in the specification. The answer taken was neither, because
 the tag was re-cut, but the ambiguity is what made that call slow, and it
-returns the moment [#59](https://github.com/lsnepomuceno/signet-pdf/issues/59)
+returns the moment [#59](https://github.com/eugabrielsilva/signet-pdf/issues/59)
 lands, since that work adds to a contract again.
 
 ## Decision
@@ -64,7 +64,7 @@ its way to that major.
 ## Consequences
 
 - The next contract addition is `3.0.0`, and
-  [#59](https://github.com/lsnepomuceno/signet-pdf/issues/59) is that addition.
+  [#59](https://github.com/eugabrielsilva/signet-pdf/issues/59) is that addition.
   Majors will be more frequent than they would be under the other reading, which
   is the cost, and it is paid in a number rather than in somebody's build.
 - `docs/spec/quality-policy.md` no longer argues from a release history that

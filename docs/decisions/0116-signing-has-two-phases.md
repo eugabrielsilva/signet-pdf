@@ -65,7 +65,7 @@ certificate object anywhere near the process that finishes the document.
 **Handing out the signed attributes and taking back a raw signature**, which is
 what a PKCS#11 token and a cloud certificate actually offer. That needs the CMS
 assembly to expose the split, and the library underneath does not
-([#59](https://github.com/lsnepomuceno/signet-pdf/issues/59)). This decision is
+([#59](https://github.com/eugabrielsilva/signet-pdf/issues/59)). This decision is
 the prerequisite: both phases are shared by both paths, so when that seam
 arrives it is an addition rather than a rewrite.
 

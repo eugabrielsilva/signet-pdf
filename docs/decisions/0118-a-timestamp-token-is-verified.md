@@ -58,7 +58,7 @@ profile, and a caller has no way to fix an authority's choice of attribute.
 | Keep the strict default and document it | It turns "your authority is not supported" into a release note. The measurement above says which authorities that is, and freetsa.org is the one the suite itself points at |
 | Make it configurable, defaulting to strict | The first support question would be the flag, and the answer would always be to turn it on. A setting nobody would ever leave off is a default written twice |
 | Make it configurable, defaulting to permissive | Same behaviour as here, plus a knob that has to be carried through `Config\TimestampConfig` and documented forever. If a reason to refuse the legacy binding appears, that is the release that adds the setting |
-| Pin the dependency at 1.x | Verification is the reason to move, and the two-phase seam [#59](https://github.com/lsnepomuceno/signet-pdf/issues/59) needs is on the same major |
+| Pin the dependency at 1.x | Verification is the reason to move, and the two-phase seam [#59](https://github.com/eugabrielsilva/signet-pdf/issues/59) needs is on the same major |
 
 ## Consequences
 

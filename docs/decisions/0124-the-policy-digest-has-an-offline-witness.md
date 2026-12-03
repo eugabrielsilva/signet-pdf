@@ -12,7 +12,7 @@ check: fetch the policy, hash it, compare.
 
 **All eighteen digests were the hash of the wrong artefact**, and it took a
 manual submission to a Brazilian authority to find out
-([#137](https://github.com/lsnepomuceno/signet-pdf/issues/137)). There are two
+([#137](https://github.com/eugabrielsilva/signet-pdf/issues/137)). There are two
 SHA-256 values published for the same policy, both by ITI:
 
 | The value | Where it is | What it is for |
@@ -114,7 +114,7 @@ into the same silence.
   It says the declared digest is the policy's digest, and says nothing about
   whether the signature satisfies what the policy requires. That half stays with
   `IcpBrasil\PolicyConformance`, and the acceptance run in
-  [#137](https://github.com/lsnepomuceno/signet-pdf/issues/137) is still owed.
+  [#137](https://github.com/eugabrielsilva/signet-pdf/issues/137) is still owed.
 - Upgrading the pin is a deliberate act with a verdict to re-establish, not a
   dependency bump.
 
@@ -148,7 +148,7 @@ self-signed, so it publishes no OCSP responder and no CRL, and
 store carries no revocation material for DSS to raise the level on. That would
 make the verdict correct on a deficient sample rather than a defect here, and it
 is left open rather than assumed
-([#152](https://github.com/lsnepomuceno/signet-pdf/issues/152)).
+([#152](https://github.com/eugabrielsilva/signet-pdf/issues/152)).
 
 ## Outcome, 2026-09-01: the witness and the authority agree
 
@@ -156,7 +156,7 @@ is left open rather than assumed
 installed.** The two documents DSS reported `POLICY DIGEST OK: true` for were
 submitted to ITI's Verificador and both came back approved, as qualified
 electronic signatures under MP 2.200-2/01 and Lei 14.063/20
-([#137](https://github.com/lsnepomuceno/signet-pdf/issues/137)).
+([#137](https://github.com/eugabrielsilva/signet-pdf/issues/137)).
 
 So the record now has both halves of what an instrument has to demonstrate:
 

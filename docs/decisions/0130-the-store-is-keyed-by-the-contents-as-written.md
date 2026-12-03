@@ -21,7 +21,7 @@ That was not an oversight; it was a decision, twice. The key was originally the
 CMS recovered with `rtrim($hex, '0')`, which lost a trailing `0x00` about one
 signature in 256 and is
 [invariant 5](../spec/invariants.md) and
-[#103](https://github.com/lsnepomuceno/signet-pdf/issues/103). The fix moved it
+[#103](https://github.com/eugabrielsilva/signet-pdf/issues/103). The fix moved it
 to the CMS recovered by declared length through `Validation\DerReader`, which is
 correct, self-consistent and read back perfectly by this package's own
 validator. The third option, hashing the value as written, was never considered.
@@ -86,9 +86,9 @@ either way.
   how the CMS is read.
 - **The other half of what ITI reported is untouched.** The `PBAD_` entries the
   AD-RA policies require are a separate piece of work
-  ([#156](https://github.com/lsnepomuceno/signet-pdf/issues/156)), and so is
+  ([#156](https://github.com/eugabrielsilva/signet-pdf/issues/156)), and so is
   AD-RC needing a document timestamp
-  ([#158](https://github.com/lsnepomuceno/signet-pdf/issues/158)).
+  ([#158](https://github.com/eugabrielsilva/signet-pdf/issues/158)).
 
 ## Outcome, 2026-09-02: confirmed on a document this package wrote
 
@@ -111,4 +111,4 @@ the shape the policy artefact declares it: `PBAD_PolicyArtifacts`,
 `PBAD_LpaArtifacts` and `PBAD_LpaSignatures` in the store, and the same three
 singular in the `/VRI`. Two independent readings of the same requirement, one
 from the artefact and one from the verifier
-([#156](https://github.com/lsnepomuceno/signet-pdf/issues/156)).
+([#156](https://github.com/eugabrielsilva/signet-pdf/issues/156)).

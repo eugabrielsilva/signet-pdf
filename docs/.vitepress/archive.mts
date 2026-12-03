@@ -60,7 +60,7 @@ export default defineConfig({
       { text: 'Specification', link: '/spec/public-api', activeMatch: '^/spec/' },
       { text: 'Decisions', link: '/decisions/README', activeMatch: '^/decisions/' },
       { text: 'History', link: '/history/decision-log', activeMatch: '^/history/' },
-      { text: 'All releases', link: 'https://github.com/lsnepomuceno/signet-pdf/releases' },
+      { text: 'All releases', link: 'https://github.com/eugabrielsilva/signet-pdf/releases' },
     ],
 
     // Read by `theme/VersionSwitcher.vue`. An archive offers one destination,
@@ -89,7 +89,7 @@ export default defineConfig({
     outline: [2, 3],
 
     socialLinks: [
-      { icon: 'github', link: `https://github.com/lsnepomuceno/signet-pdf/tree/${descriptor.tag}` },
+      { icon: 'github', link: `https://github.com/eugabrielsilva/signet-pdf/tree/${descriptor.tag}` },
     ],
 
     search: { provider: 'local' },

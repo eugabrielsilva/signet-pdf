@@ -94,7 +94,7 @@ is why a document that asked for more did not get it.
 - **This says nothing about whether the reasons are correct.** One of the two
   above, "The CRL is too old" about a list valid for another two and a half
   months, is a freshness rule worth arguing with
-  ([#156](https://github.com/lsnepomuceno/signet-pdf/issues/156)). Reporting it
+  ([#156](https://github.com/eugabrielsilva/signet-pdf/issues/156)). Reporting it
   is what makes arguing with it possible.
 
 ## Outcome

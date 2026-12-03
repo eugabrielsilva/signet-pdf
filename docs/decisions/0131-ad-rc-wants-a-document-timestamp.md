@@ -40,7 +40,7 @@ eighteen of them, by searching each for the dictionaries it names:
 | AD-RA `v1.0` to `v1.4` | yes | yes |
 
 So AD-RC is this package's `pades-b-lta` minus the `PBAD_` entries, which only
-AD-RA requires ([#156](https://github.com/lsnepomuceno/signet-pdf/issues/156)),
+AD-RA requires ([#156](https://github.com/eugabrielsilva/signet-pdf/issues/156)),
 and nothing ITI publishes is satisfied by `pades-b-lt`.
 
 ## Decision
@@ -98,5 +98,5 @@ gives, which is the point of the layer.
 `pades-b-lta`, and what separates them is the `PBAD_` entries in the security
 store. Anything that needs to tell them apart has to read the requirement
 rather than the profile, which is the shape
-[#156](https://github.com/lsnepomuceno/signet-pdf/issues/156) is written
+[#156](https://github.com/eugabrielsilva/signet-pdf/issues/156) is written
 against.

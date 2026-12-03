@@ -15,7 +15,7 @@ Splitting by path has been applied four times, and on 2026-09-05 it ran out. The
 leg `Signing/Incremental (document)` is one file,
 `src/Signing/Incremental/DocumentReader.php`, 523 lines. It was cancelled at the
 six-hour limit having processed 292 mutants and reached line 517, six lines from
-the end ([#176](https://github.com/lsnepomuceno/signet-pdf/issues/176)). There
+the end ([#176](https://github.com/eugabrielsilva/signet-pdf/issues/176)). There
 is no second path to move anything to.
 
 **A leg that does not finish is a floor that gates nothing**, and it is reported

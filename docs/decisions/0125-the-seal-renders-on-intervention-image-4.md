@@ -6,7 +6,7 @@ below.
 ## Context
 
 Dependabot proposed widening `intervention/image` from `^3.11` to
-`^3.11 || ^4.0` ([#140](https://github.com/lsnepomuceno/signet-pdf/pull/140)),
+`^3.11 || ^4.0` ([#140](https://github.com/eugabrielsilva/signet-pdf/pull/140)),
 and CI refused it with eight PHPStan errors in one file.
 
 **The whole difference is one method name.** Measured against 3.11.8 and 4.3.2

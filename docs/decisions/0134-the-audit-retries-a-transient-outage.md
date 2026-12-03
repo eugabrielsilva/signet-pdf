@@ -6,7 +6,7 @@
 
 `composer audit` failed three times on 2026-09-02, on three unrelated pull
 requests, and none of the three was about the dependency tree
-([#175](https://github.com/lsnepomuceno/signet-pdf/issues/175)). Packagist
+([#175](https://github.com/eugabrielsilva/signet-pdf/issues/175)). Packagist
 answered 502:
 
 ```

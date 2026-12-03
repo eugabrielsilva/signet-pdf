@@ -101,7 +101,7 @@ one, and it does not depend on how much anybody reserved.
   than against a certificate, and that is a weaker check than the one that found
   the defect. What actually catches this class is putting a real certificate
   through the pipeline, which is a manual act
-  ([#137](https://github.com/lsnepomuceno/signet-pdf/issues/137) is where those
+  ([#137](https://github.com/eugabrielsilva/signet-pdf/issues/137) is where those
   runs are recorded).
 
 ## Outcome

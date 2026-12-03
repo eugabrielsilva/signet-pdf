@@ -6,7 +6,7 @@
 
 EU DSS 6.5 read `samples/pades-b-lt.pdf` and `samples/pades-b-lta.pdf` as
 `PAdES-BASELINE-T`, not as LT or LTA
-([#152](https://github.com/lsnepomuceno/signet-pdf/issues/152)). The structures
+([#152](https://github.com/eugabrielsilva/signet-pdf/issues/152)). The structures
 were all present, so it was not a missing revision:
 
 | | `/DSS` | `/VRI` | `/DocTimeStamp` |

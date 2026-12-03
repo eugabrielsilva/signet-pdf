@@ -13,7 +13,7 @@ not produce signatures that **declare a policy**, and the CMS carried no
 
 That is the largest gap between "this package signs correctly" and "this package
 signs documents a Brazilian process accepts"
-([#56](https://github.com/lsnepomuceno/signet-pdf/issues/56)). ITI's DOC-ICP-15
+([#56](https://github.com/eugabrielsilva/signet-pdf/issues/56)). ITI's DOC-ICP-15
 and its annexes define the policies a signature is expected to declare, in the
 same shape as the PAdES levels this package already produces: a basic reference,
 one with a time reference, one with complete references, one for archival. A
@@ -107,7 +107,7 @@ decision this did not need to make.
 
 **The attribute was rejected by ITI's Verificador, and the digest was never the
 problem.** The manual run this record said could not be a gate is what found it
-([#137](https://github.com/lsnepomuceno/signet-pdf/issues/137)). A document
+([#137](https://github.com/eugabrielsilva/signet-pdf/issues/137)). A document
 signed with an RFB e-CPF A1 at AD-RB v1.3 came back `Assinatura reprovada`, with
 one attribute invalid out of five:
 
@@ -208,7 +208,7 @@ the digest is **not** the file hash, since that is the specific mistake.
 with a real RFB e-CPF A1 at `pades-b-b`, one declaring AD-RB v1.3 and one AD-RB
 v1.2, were submitted to ITI's Verificador after the corrections above. Both came
 back **approved**, reported as qualified electronic signatures under MP 2.200-2/01
-and Lei 14.063/20 ([#137](https://github.com/lsnepomuceno/signet-pdf/issues/137)
+and Lei 14.063/20 ([#137](https://github.com/eugabrielsilva/signet-pdf/issues/137)
 carries the file hashes and the verdicts).
 
 The sequence is worth keeping, because each step corrected the one before it:

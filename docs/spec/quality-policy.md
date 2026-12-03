@@ -276,7 +276,7 @@ thin.
 
 `Validation (reading)` and `Signing/Incremental (document)` were cancelled at
 six hours on 2026-09-02 and again on 2026-09-05
-([#176](https://github.com/lsnepomuceno/signet-pdf/issues/176)). Both were
+([#176](https://github.com/eugabrielsilva/signet-pdf/issues/176)). Both were
 already the product of a split, which is the point: splitting once is not a
 property a leg keeps.
 

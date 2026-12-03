@@ -173,7 +173,7 @@ express a path outside its own base, and carries `target` for the second.
 ## Outcome, 2026-09-01: the control keeps the page, and stops being a string
 
 Two things this record left rough, and both were reported together
-([#124](https://github.com/lsnepomuceno/signet-pdf/issues/124)). The layout is
+([#124](https://github.com/eugabrielsilva/signet-pdf/issues/124)). The layout is
 unchanged: the current line at the root, one archive per superseded line under
 its own prefix, rebuilt from its tag on every deploy.
 

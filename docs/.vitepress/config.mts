@@ -131,13 +131,13 @@ export default withMermaid(defineConfig({
           { text: 'Upgrading', link: '/releases/upgrade' },
           {
             text: 'All releases',
-            link: 'https://github.com/lsnepomuceno/signet-pdf/releases',
+            link: 'https://github.com/eugabrielsilva/signet-pdf/releases',
           },
         ],
       },
       {
         text: 'Packagist',
-        link: 'https://packagist.org/packages/lsnepomuceno/signet-pdf',
+        link: 'https://packagist.org/packages/eugabrielsilva/signet-pdf',
       },
     ],
 
@@ -210,12 +210,12 @@ export default withMermaid(defineConfig({
     outline: [2, 3],
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/lsnepomuceno/signet-pdf' },
+      { icon: 'github', link: 'https://github.com/eugabrielsilva/signet-pdf' },
     ],
 
     editLink: {
       pattern:
-        'https://github.com/lsnepomuceno/signet-pdf/edit/main/docs/:path',
+        'https://github.com/eugabrielsilva/signet-pdf/edit/main/docs/:path',
       text: 'Edit this page on GitHub',
     },
 

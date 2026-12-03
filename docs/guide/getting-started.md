@@ -32,7 +32,7 @@ the default deliberately
 ## Installation
 
 ```bash
-composer require lsnepomuceno/signet-pdf
+composer require eugabrielsilva/signet-pdf
 ```
 
 Then check what the environment can actually do, before anything is signed:

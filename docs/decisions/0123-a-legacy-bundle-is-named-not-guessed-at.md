@@ -5,7 +5,7 @@
 ## Context
 
 Signing with an RFB e-CPF A1 through the default graph failed before it started
-([#138](https://github.com/lsnepomuceno/signet-pdf/issues/138)):
+([#138](https://github.com/eugabrielsilva/signet-pdf/issues/138)):
 
 ```
 Invalid file content, accept only valid OpenSSLCertificate.

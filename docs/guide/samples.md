@@ -8,27 +8,27 @@ which shares its assumptions with the code it validates.
 Open them in Adobe Reader, in ITI Validar, or with poppler's `pdfsig`, and see
 what the package actually produces.
 
-[Browse them on GitHub](https://github.com/lsnepomuceno/signet-pdf/tree/main/samples),
+[Browse them on GitHub](https://github.com/eugabrielsilva/signet-pdf/tree/main/samples),
 where each file can be viewed or downloaded, and where
-[samples/README.md](https://github.com/lsnepomuceno/signet-pdf/blob/main/samples/README.md)
+[samples/README.md](https://github.com/eugabrielsilva/signet-pdf/blob/main/samples/README.md)
 explains what each one proves in detail.
 
 ## The files
 
 | Sample | What it carries |
 |---|---|
-| [`legacy.pdf`](https://github.com/lsnepomuceno/signet-pdf/blob/main/samples/legacy.pdf) | `/SubFilter adbe.pkcs7.detached`, ISO 32000-1, the widest reader support |
-| [`pades-b-b.pdf`](https://github.com/lsnepomuceno/signet-pdf/blob/main/samples/pades-b-b.pdf) | PAdES B-B, `ETSI.CAdES.detached` with the ESS `signing-certificate-v2` attribute |
-| [`pades-b-t.pdf`](https://github.com/lsnepomuceno/signet-pdf/blob/main/samples/pades-b-t.pdf) | B-B plus an RFC 3161 token from freetsa.org |
-| [`pades-b-lt.pdf`](https://github.com/lsnepomuceno/signet-pdf/blob/main/samples/pades-b-lt.pdf) | B-T plus a Document Security Store |
-| [`pades-b-lta.pdf`](https://github.com/lsnepomuceno/signet-pdf/blob/main/samples/pades-b-lta.pdf) | B-LT plus an archive timestamp: a second `/ByteRange`, of type `ETSI.RFC3161`, covering the whole file |
-| [`six-signatures.pdf`](https://github.com/lsnepomuceno/signet-pdf/blob/main/samples/six-signatures.pdf) | Six signatures on one document, each still verifying |
-| [`two-seals.pdf`](https://github.com/lsnepomuceno/signet-pdf/blob/main/samples/two-seals.pdf) | Two signatures, each with its own visible seal in its own place |
-| [`xref-stream.pdf`](https://github.com/lsnepomuceno/signet-pdf/blob/main/samples/xref-stream.pdf) | Two signatures on a PDF 1.5 document whose cross-reference sections are streams rather than tables |
-| [`object-stream.pdf`](https://github.com/lsnepomuceno/signet-pdf/blob/main/samples/object-stream.pdf) | Two signatures on a document whose catalog and pages are packed into an object stream |
-| [`tagged.pdf`](https://github.com/lsnepomuceno/signet-pdf/blob/main/samples/tagged.pdf) | A sealed signature on a PDF/UA document, where the seal joins the structure tree |
-| [`signed-into-fields.pdf`](https://github.com/lsnepomuceno/signet-pdf/blob/main/samples/signed-into-fields.pdf) | A template's own two signature fields, filled by name rather than appended beside |
-| [`certified.pdf`](https://github.com/lsnepomuceno/signet-pdf/blob/main/samples/certified.pdf) | A certification at `form-filling`, then an approval signature on top of it |
+| [`legacy.pdf`](https://github.com/eugabrielsilva/signet-pdf/blob/main/samples/legacy.pdf) | `/SubFilter adbe.pkcs7.detached`, ISO 32000-1, the widest reader support |
+| [`pades-b-b.pdf`](https://github.com/eugabrielsilva/signet-pdf/blob/main/samples/pades-b-b.pdf) | PAdES B-B, `ETSI.CAdES.detached` with the ESS `signing-certificate-v2` attribute |
+| [`pades-b-t.pdf`](https://github.com/eugabrielsilva/signet-pdf/blob/main/samples/pades-b-t.pdf) | B-B plus an RFC 3161 token from freetsa.org |
+| [`pades-b-lt.pdf`](https://github.com/eugabrielsilva/signet-pdf/blob/main/samples/pades-b-lt.pdf) | B-T plus a Document Security Store |
+| [`pades-b-lta.pdf`](https://github.com/eugabrielsilva/signet-pdf/blob/main/samples/pades-b-lta.pdf) | B-LT plus an archive timestamp: a second `/ByteRange`, of type `ETSI.RFC3161`, covering the whole file |
+| [`six-signatures.pdf`](https://github.com/eugabrielsilva/signet-pdf/blob/main/samples/six-signatures.pdf) | Six signatures on one document, each still verifying |
+| [`two-seals.pdf`](https://github.com/eugabrielsilva/signet-pdf/blob/main/samples/two-seals.pdf) | Two signatures, each with its own visible seal in its own place |
+| [`xref-stream.pdf`](https://github.com/eugabrielsilva/signet-pdf/blob/main/samples/xref-stream.pdf) | Two signatures on a PDF 1.5 document whose cross-reference sections are streams rather than tables |
+| [`object-stream.pdf`](https://github.com/eugabrielsilva/signet-pdf/blob/main/samples/object-stream.pdf) | Two signatures on a document whose catalog and pages are packed into an object stream |
+| [`tagged.pdf`](https://github.com/eugabrielsilva/signet-pdf/blob/main/samples/tagged.pdf) | A sealed signature on a PDF/UA document, where the seal joins the structure tree |
+| [`signed-into-fields.pdf`](https://github.com/eugabrielsilva/signet-pdf/blob/main/samples/signed-into-fields.pdf) | A template's own two signature fields, filled by name rather than appended beside |
+| [`certified.pdf`](https://github.com/eugabrielsilva/signet-pdf/blob/main/samples/certified.pdf) | A certification at `form-filling`, then an approval signature on top of it |
 
 The last four are the interesting ones. Each exists because it was a defect
 first: cross-reference streams, object streams, filling a declared field, and
@@ -37,9 +37,9 @@ that this package's validator accepts and a real reader does not.
 
 ## The certificate
 
-[`certificate.pfx`](https://github.com/lsnepomuceno/signet-pdf/blob/main/samples/certificate.pfx)
+[`certificate.pfx`](https://github.com/eugabrielsilva/signet-pdf/blob/main/samples/certificate.pfx)
 is the throwaway self-signed certificate the test suite generates, and
-[`certificate.pem`](https://github.com/lsnepomuceno/signet-pdf/blob/main/samples/certificate.pem)
+[`certificate.pem`](https://github.com/eugabrielsilva/signet-pdf/blob/main/samples/certificate.pem)
 is **the same certificate**, not a second one: same serial, same subject, same
 password. The PEM exists so that entry point can be exercised against the
 identity the rest of the directory already uses.
@@ -78,7 +78,7 @@ B-LTA, the `/DocTimeStamp` over the lot.
 ## Verifying one yourself
 
 ```bash
-composer require lsnepomuceno/signet-pdf
+composer require eugabrielsilva/signet-pdf
 vendor/bin/signet verify samples/six-signatures.pdf
 ```
 
@@ -113,5 +113,5 @@ It checks the structures it was taught to check, which is not the same as every
 structure the signer writes, and the gap is closed as it is found: the `/TU`
 description and the structure-tree entries are asserted now, because the files
 went a release out of date without them and nothing noticed. That history is in
-[samples/README.md](https://github.com/lsnepomuceno/signet-pdf/blob/main/samples/README.md)
+[samples/README.md](https://github.com/eugabrielsilva/signet-pdf/blob/main/samples/README.md)
 rather than left for a reader to find by diffing.

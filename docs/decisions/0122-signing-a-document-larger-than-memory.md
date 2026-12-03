@@ -12,7 +12,7 @@ Everything in the signing pipeline is a `string`. The document is read whole,
 the revision is appended to a copy, the covered span is extracted as another
 string, and the CMS is computed over that. Peak memory is therefore a multiple
 of the file size, so the ceiling moves with `memory_limit` and never goes away
-([#48](https://github.com/lsnepomuceno/signet-pdf/issues/48)).
+([#48](https://github.com/eugabrielsilva/signet-pdf/issues/48)).
 
 **36 MB is small for the documents people actually sign.** A scanned process
 file, a set of drawings, a photographic annex: 100 MB to 500 MB is ordinary, and
@@ -148,7 +148,7 @@ carries.** A 60 MB document signed through the new pipeline with a real RFB
 e-CPF A1, declaring AD-RB v1.3, was submitted to ITI's Verificador on 2026-09-01
 and came back approved as a qualified electronic signature. Peak while signing:
 68.1 MB, 1.13x, with a real ICP-Brasil chain rather than the suite's throwaway
-one ([#137](https://github.com/lsnepomuceno/signet-pdf/issues/137) carries the
+one ([#137](https://github.com/eugabrielsilva/signet-pdf/issues/137) carries the
 smaller documents the same run produced).
 
 **The falling ratio is not the result; the constant is.** The peak is one
@@ -186,7 +186,7 @@ has, and a reader deciding whether to attempt it should not have to rebuild it.
 points here rather than at an issue.
 
 
-[#48](https://github.com/lsnepomuceno/signet-pdf/issues/48) asks for a 300 MB
+[#48](https://github.com/eugabrielsilva/signet-pdf/issues/48) asks for a 300 MB
 document under a 128 MB `memory_limit`. **A 300 MB document signs now, and it
 does not sign in 128 MB**: it signs in 310, which is one copy of it. Stage two
 cannot do better than that by construction, and what delivers the rest is

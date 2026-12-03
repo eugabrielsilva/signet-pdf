@@ -127,7 +127,7 @@ the policy *file* rather than the hash the policy declares for itself, and
 `pdfsig`, pyHanko and Demoiselle all reported the resulting document as valid,
 correctly: none of them resolves the policy document, so none of them ever
 compares. DSS does
-([0124](https://github.com/lsnepomuceno/signet-pdf/blob/main/docs/decisions/0124-the-policy-digest-has-an-offline-witness.md)).
+([0124](https://github.com/eugabrielsilva/signet-pdf/blob/main/docs/decisions/0124-the-policy-digest-has-an-offline-witness.md)).
 
 **It has to be told what to trust, and that is not a detail.** DSS decides a
 document's baseline level by asking whether the file carries validation material
@@ -135,7 +135,7 @@ for every certificate in every chain, excluding trust anchors because a trust
 anchor needs none. Given none, it cannot answer above `PAdES-BASELINE-T` whatever
 the document holds, and it reported this package's B-LT and B-LTA output that way
 for a month while nothing was wrong with it
-([0133](https://github.com/lsnepomuceno/signet-pdf/blob/main/docs/decisions/0133-the-witness-has-to-trust-something.md)).
+([0133](https://github.com/eugabrielsilva/signet-pdf/blob/main/docs/decisions/0133-the-witness-has-to-trust-something.md)).
 `dss-policy-check` takes `--trust=<certificate>` for that reason, and the
 conformance test passes one.
 

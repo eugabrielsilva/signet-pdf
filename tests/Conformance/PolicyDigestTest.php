@@ -139,7 +139,7 @@ it('is read as the European profile it claims to be, at every level', function (
     // to trust nothing it cannot answer above T whatever the document carries,
     // which is why it read the B-LT and B-LTA samples as `PAdES-BASELINE-T` and
     // why that looked like a defect in this package for a month
-    // ([#152](https://github.com/lsnepomuceno/signet-pdf/issues/152),
+    // ([#152](https://github.com/eugabrielsilva/signet-pdf/issues/152),
     // docs/decisions/0133-the-witness-has-to-trust-something.md).
     //
     // Signed here rather than read from `samples/`, because a sample is signed

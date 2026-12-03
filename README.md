@@ -6,10 +6,10 @@
 </p>
 
 <p align="center">
-  <a href="https://packagist.org/packages/lsnepomuceno/signet-pdf"><img alt="Latest version" src="https://img.shields.io/packagist/v/lsnepomuceno/signet-pdf?style=flat-square&color=1f7a3d&label=packagist"></a>
-  <a href="https://packagist.org/packages/lsnepomuceno/signet-pdf/stats"><img alt="Downloads" src="https://img.shields.io/packagist/dt/lsnepomuceno/signet-pdf?style=flat-square&color=1f7a3d"></a>
-  <a href="https://github.com/lsnepomuceno/signet-pdf/actions/workflows/main_action.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/lsnepomuceno/signet-pdf/main_action.yml?branch=main&style=flat-square&label=tests"></a>
-  <a href="https://github.com/lsnepomuceno/signet-pdf/blob/main/LICENSE.md"><img alt="License" src="https://img.shields.io/packagist/l/lsnepomuceno/signet-pdf?style=flat-square&color=555"></a>
+  <a href="https://packagist.org/packages/eugabrielsilva/signet-pdf"><img alt="Latest version" src="https://img.shields.io/packagist/v/eugabrielsilva/signet-pdf?style=flat-square&color=1f7a3d&label=packagist"></a>
+  <a href="https://packagist.org/packages/eugabrielsilva/signet-pdf/stats"><img alt="Downloads" src="https://img.shields.io/packagist/dt/eugabrielsilva/signet-pdf?style=flat-square&color=1f7a3d"></a>
+  <a href="https://github.com/eugabrielsilva/signet-pdf/actions/workflows/main_action.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/eugabrielsilva/signet-pdf/main_action.yml?branch=main&style=flat-square&label=tests"></a>
+  <a href="https://github.com/eugabrielsilva/signet-pdf/blob/main/LICENSE.md"><img alt="License" src="https://img.shields.io/packagist/l/eugabrielsilva/signet-pdf?style=flat-square&color=555"></a>
 </p>
 
 <p align="center">
@@ -38,7 +38,7 @@
 ## Installation
 
 ```bash
-composer require lsnepomuceno/signet-pdf
+composer require eugabrielsilva/signet-pdf
 ```
 
 There is nothing to register: no service provider, no facade, no container and

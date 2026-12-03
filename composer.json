@@ -1,5 +1,5 @@
 {
-    "name": "lsnepomuceno/signet-pdf",
+    "name": "eugabrielsilva/signet-pdf",
     "description": "Sign and verify PDF signatures in PHP. Each signature is appended as a new revision, so signing again never invalidates the ones before it. PAdES B-B to B-LTA, RFC 3161 timestamps, LTV and ICP-Brasil identity. No framework.",
     "license": "MIT",
     "type": "library",
@@ -31,10 +31,10 @@
     ],
     "homepage": "https://lsnepomuceno.github.io/signet-pdf/",
     "support": {
-        "issues": "https://github.com/lsnepomuceno/signet-pdf/issues",
-        "source": "https://github.com/lsnepomuceno/signet-pdf",
+        "issues": "https://github.com/eugabrielsilva/signet-pdf/issues",
+        "source": "https://github.com/eugabrielsilva/signet-pdf",
         "docs": "https://lsnepomuceno.github.io/signet-pdf/",
-        "security": "https://github.com/lsnepomuceno/signet-pdf/blob/main/SECURITY.md"
+        "security": "https://github.com/eugabrielsilva/signet-pdf/blob/main/SECURITY.md"
     },
     "require": {
         "php": ">=8.2 <8.6",

@@ -126,7 +126,7 @@ final readonly class CadesBuilder implements DigestSignatureProducer, SignatureP
      * `build()` takes the covered bytes, which for a large document is a second
      * copy of nearly the whole file held while the CMS is assembled, and peak
      * memory is what decides the largest document this package can sign at all
-     * ([#48](https://github.com/lsnepomuceno/signet-pdf/issues/48)). Nothing
+     * ([#48](https://github.com/eugabrielsilva/signet-pdf/issues/48)). Nothing
      * about CAdES needs those bytes: the signed attributes carry their digest,
      * and a digest can be computed a chunk at a time
      * (docs/decisions/0122-signing-a-document-larger-than-memory.md).

@@ -17,7 +17,7 @@ use LSNepomuceno\Signet\Testing\LocalTimestampAuthority;
  * all, and the numbers in `Signing\IncrementalSigner` were recorded by hand and
  * then went stale. This measures them, so a change that doubles the cost is a
  * failing test rather than a support question
- * ([#48](https://github.com/lsnepomuceno/signet-pdf/issues/48),
+ * ([#48](https://github.com/eugabrielsilva/signet-pdf/issues/48),
  * docs/decisions/0122-signing-a-document-larger-than-memory.md).
  *
  * The document is generated rather than committed: a fixture large enough to
@@ -159,7 +159,7 @@ it('signs a 300 MB document in the space of one', function (string $profile, flo
     // **The size the issue is actually about.** A scanned process file or a
     // photographic annex is 100 MB to 500 MB, and every one of those was a
     // signature this package could not produce on a default configuration
-    // ([#48](https://github.com/lsnepomuceno/signet-pdf/issues/48)).
+    // ([#48](https://github.com/eugabrielsilva/signet-pdf/issues/48)).
     //
     // The limit is raised for the fixture rather than for the signing: building
     // a 300 MB document costs twice that, and what is being measured is what

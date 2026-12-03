@@ -8,7 +8,7 @@ code in this repository.
 A standalone PHP library (not an application, and not a Laravel package) that
 signs PDF files with A1/x509 certificates, PKCS#12 or PEM, and cryptographically
 verifies existing PDF signatures. Published on Packagist as
-`lsnepomuceno/signet-pdf`.
+`eugabrielsilva/signet-pdf`.
 
 **It was extracted from `lsnepomuceno/laravel-a1-pdf-sign`, which continues to
 exist and has not yet been rebuilt on top of this package.** Until it is, the

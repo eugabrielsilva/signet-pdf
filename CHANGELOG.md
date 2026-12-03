@@ -350,7 +350,7 @@ Every breaking change is in [UPGRADE.md](UPGRADE.md), and there are three.
   however many copies are made.
 
   **It does not yet sign in less than its own size**, which is what
-  [#48](https://github.com/lsnepomuceno/signet-pdf/issues/48) asks for: 300 MB
+  [#48](https://github.com/eugabrielsilva/signet-pdf/issues/48) asks for: 300 MB
   under a 128 MB limit needs the structure read by seeking rather than from a
   string, and 0122 carries what that costs and which fourteen files it touches.
 
@@ -483,7 +483,7 @@ Every breaking change is in [UPGRADE.md](UPGRADE.md), and there are three.
 
   **The fix retires a hazard rather than working around it.** The key was once
   the CMS recovered with `rtrim()`, which lost a trailing `0x00` about one
-  signature in 256 ([#103](https://github.com/lsnepomuceno/signet-pdf/issues/103),
+  signature in 256 ([#103](https://github.com/eugabrielsilva/signet-pdf/issues/103),
   invariant 5), and then the CMS recovered by declared length. There is no
   recovery left to get wrong: the bytes hashed are the bytes in the file
   ([0130](docs/decisions/0130-the-store-is-keyed-by-the-contents-as-written.md)).
@@ -517,7 +517,7 @@ Every breaking change is in [UPGRADE.md](UPGRADE.md), and there are three.
 
   It says nothing about whether the reasons are right. The one above is about a
   list valid for another two and a half months, and arguing with that rule is
-  [#156](https://github.com/lsnepomuceno/signet-pdf/issues/156). Reporting it is
+  [#156](https://github.com/eugabrielsilva/signet-pdf/issues/156). Reporting it is
   what makes arguing with it possible.
 
 - **`pades-b-lt` and `pades-b-lta` embedded nothing when signed with a real
@@ -600,7 +600,7 @@ Every breaking change is in [UPGRADE.md](UPGRADE.md), and there are three.
   is open rather than answered: DSS calls the `pades-b-lt` and `pades-b-lta`
   samples `PAdES-BASELINE-T`, most likely because the sample certificate is
   self-signed and publishes no revocation material for the store to carry
-  ([#152](https://github.com/lsnepomuceno/signet-pdf/issues/152),
+  ([#152](https://github.com/eugabrielsilva/signet-pdf/issues/152),
   [0124](docs/decisions/0124-the-policy-digest-has-an-offline-witness.md)).
 
 - **The ICP-Brasil policy attribute declared the wrong hash of the right
@@ -1342,11 +1342,11 @@ guarantee and an encryption envelope rather than a dependency.
   in `lsnepomuceno/laravel-a1-pdf-sign`, which remains a separate
   implementation rather than a consumer of this one.
 
-[Unreleased]: https://github.com/lsnepomuceno/signet-pdf/compare/3.0.0...HEAD
-[3.0.0]: https://github.com/lsnepomuceno/signet-pdf/compare/2.0.1...3.0.0
-[2.0.1]: https://github.com/lsnepomuceno/signet-pdf/compare/2.0.0...2.0.1
-[2.0.0]: https://github.com/lsnepomuceno/signet-pdf/compare/1.0.1...2.0.0
-[1.0.1]: https://github.com/lsnepomuceno/signet-pdf/compare/1.0.0...1.0.1
-[1.0.0]: https://github.com/lsnepomuceno/signet-pdf/releases/tag/1.0.0
+[Unreleased]: https://github.com/eugabrielsilva/signet-pdf/compare/3.0.0...HEAD
+[3.0.0]: https://github.com/eugabrielsilva/signet-pdf/compare/2.0.1...3.0.0
+[2.0.1]: https://github.com/eugabrielsilva/signet-pdf/compare/2.0.0...2.0.1
+[2.0.0]: https://github.com/eugabrielsilva/signet-pdf/compare/1.0.1...2.0.0
+[1.0.1]: https://github.com/eugabrielsilva/signet-pdf/compare/1.0.0...1.0.1
+[1.0.0]: https://github.com/eugabrielsilva/signet-pdf/releases/tag/1.0.0
 
 <!-- #endregion body -->

@@ -2,7 +2,7 @@
 
 Contributions are **welcome** and will be fully **credited**.
 
-We accept contributions via Pull Requests on [Github](https://github.com/lsnepomuceno/signet-pdf).
+We accept contributions via Pull Requests on [Github](https://github.com/eugabrielsilva/signet-pdf).
 
 
 ## Pull Requests
@@ -13,8 +13,8 @@ We accept contributions via Pull Requests on [Github](https://github.com/lsnepom
   `main` before it leaves your machine, because the server-side rule can be bypassed by
   anyone with the permission to bypass it, and on 2026-08-10 it was: two documentation
   commits went straight in and had to be reverted and reapplied through
-  [#238](https://github.com/lsnepomuceno/signet-pdf/pull/238) and
-  [#239](https://github.com/lsnepomuceno/signet-pdf/pull/239). Pushing a release
+  [#238](https://github.com/eugabrielsilva/signet-pdf/pull/238) and
+  [#239](https://github.com/eugabrielsilva/signet-pdf/pull/239). Pushing a release
   tag is the one thing that goes to the remote directly.
 
 - **Code style is [PER-CS](https://www.php-fig.org/per/coding-style/)**, enforced by [Pint](https://laravel.com/docs/pint). Run `composer lint` to apply it; CI runs `vendor/bin/pint --test` and fails on any difference.
