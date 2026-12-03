@@ -1,6 +1,7 @@
 # 0125: The seal renders on Intervention Image 4
 
-**Status:** implemented.
+**Status:** implemented, and partly superseded on 2026-12-03 by the outcome
+below.
 
 ## Context
 
@@ -78,6 +79,20 @@ breaking change is allowed to go**, and this is one.
   dimensions and PDF/A conformance of sealed documents, and all of it passes
   against 4.3.2 without a fixture being touched.
 
-## Outcome
+## Outcome, 2026-12-03: both majors again
 
-None yet.
+The requirement is `^3.11 || ^4.3` now, which is the widening this record
+refused, and it is refused no longer for the reason this record gave.
+
+The objection was evidence: under a matrix of 8.4 and 8.5 the 3.x branch would
+never run. **The PHP floor moved to 8.2**
+(docs/decisions/0136-the-floor-is-php-8-2.md), 4.x requires 8.3, so the 8.2 leg
+resolves 3.x and executes that branch on every pull request. The objection was
+right and its premise no longer holds.
+
+The second objection, PHPStan, still holds and is met differently from the
+`method_exists()` this record imagined. `Seal\InterventionSealRenderer` asks the
+manager which of `decode()` and `read()` it has and invokes it through
+reflection, because the analyser refuses a direct or a variable call to a
+method the installed major lacks. The `manager()` method became `decode()`, so
+the vendor's entry point is still named in one place.

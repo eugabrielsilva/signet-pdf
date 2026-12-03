@@ -316,8 +316,8 @@ it('names an algorithm it cannot check rather than calling the signature bad', f
 it('is the verifier the entry point uses only when it is asked for', function () {
     // The default stays the binary, which is the conservative implementation of
     // a security decision. Selecting the other one is deliberate.
-    expect(new LSNepomuceno\Signet\Signet()->verifier())->toBeInstanceOf(OpenSslCliSignatureVerifier::class)
-        ->and(new LSNepomuceno\Signet\Signet(verifier: new NativeSignatureVerifier())->verifier())
+    expect((new LSNepomuceno\Signet\Signet())->verifier())->toBeInstanceOf(OpenSslCliSignatureVerifier::class)
+        ->and((new LSNepomuceno\Signet\Signet(verifier: new NativeSignatureVerifier()))->verifier())
         ->toBeInstanceOf(NativeSignatureVerifier::class);
 });
 
@@ -330,6 +330,6 @@ it('spawns nothing, which is the whole reason it exists', function () {
 
     $signature = signaturesOf(verifiable())[0];
 
-    expect(new NativeSignatureVerifier()->verify($signature['cms'], $signature['covered']))->toBeTrue()
+    expect((new NativeSignatureVerifier())->verify($signature['cms'], $signature['covered']))->toBeTrue()
         ->and($runner->commands())->toBe([]);
 });

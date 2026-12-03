@@ -195,7 +195,7 @@ final class SignCommand extends Command
             : preg_replace('/\.pdf$/i', '', $pdf) . '_signed.pdf';
 
         try {
-            $signature = new Signet($this->config($input))
+            $signature = (new Signet($this->config($input)))
                 ->newSignature()
                 ->certificate($certificate, $password)
                 ->chain(...self::chain($input))

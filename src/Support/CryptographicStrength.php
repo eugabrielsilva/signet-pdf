@@ -36,12 +36,12 @@ final class CryptographicStrength
     /**
      * Below this, an RSA or DSA signature is reported as weak.
      */
-    public const int MINIMUM_RSA_BITS = 2048;
+    public const MINIMUM_RSA_BITS = 2048;
 
     /**
      * Below this, an elliptic-curve signature is reported as weak.
      */
-    public const int MINIMUM_EC_BITS = 224;
+    public const MINIMUM_EC_BITS = 224;
 
     /**
      * Digests no signature should still be relying on.
@@ -52,7 +52,7 @@ final class CryptographicStrength
      *
      * @var list<string>
      */
-    private const array BROKEN_DIGESTS = ['md2', 'md4', 'md5', 'sha1', 'sha-1'];
+    private const BROKEN_DIGESTS = ['md2', 'md4', 'md5', 'sha1', 'sha-1'];
 
     /**
      * The key usages RFC 5280 §4.2.1.3 gives to a signature over a document.
@@ -62,7 +62,7 @@ final class CryptographicStrength
      *
      * @var list<string>
      */
-    private const array SIGNING_KEY_USAGES = ['digital signature', 'non repudiation', 'nonrepudiation', 'content commitment'];
+    private const SIGNING_KEY_USAGES = ['digital signature', 'non repudiation', 'nonrepudiation', 'content commitment'];
 
     /**
      * Extended key usages that are certainly not document signing.
@@ -76,7 +76,7 @@ final class CryptographicStrength
      *
      * @var list<string>
      */
-    private const array NON_SIGNING_PURPOSES = [
+    private const NON_SIGNING_PURPOSES = [
         'tls web server authentication',
         'tls web client authentication',
         'ssl server',

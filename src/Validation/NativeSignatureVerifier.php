@@ -45,18 +45,18 @@ use OpenSSLAsymmetricKey;
 final readonly class NativeSignatureVerifier implements SignatureVerifier
 {
     /** RFC 5652 §11.1. */
-    private const string CONTENT_TYPE = '1.2.840.113549.1.9.3';
+    private const CONTENT_TYPE = '1.2.840.113549.1.9.3';
 
     /** RFC 2634 §5.4, the SHA-1 one, and RFC 5035 §3, the one PAdES requires. */
-    private const string SIGNING_CERTIFICATE = '1.2.840.113549.1.9.16.2.12';
+    private const SIGNING_CERTIFICATE = '1.2.840.113549.1.9.16.2.12';
 
-    private const string SIGNING_CERTIFICATE_V2 = '1.2.840.113549.1.9.16.2.47';
+    private const SIGNING_CERTIFICATE_V2 = '1.2.840.113549.1.9.16.2.47';
 
     /** RFC 5652 §4: the content type a detached PDF signature covers. */
-    private const string ID_DATA = '1.2.840.113549.1.7.1';
+    private const ID_DATA = '1.2.840.113549.1.7.1';
 
     /** RFC 3161 §2.4.2. */
-    private const string ID_CT_TST_INFO = '1.2.840.113549.1.9.16.1.4';
+    private const ID_CT_TST_INFO = '1.2.840.113549.1.9.16.1.4';
 
     public function __construct(
         private Asn1Reader $asn1 = new Asn1Reader(),

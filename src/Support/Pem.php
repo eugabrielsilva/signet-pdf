@@ -21,7 +21,7 @@ final readonly class Pem
      * DER and PKCS#12 by content rather than by file extension
      * (docs/decisions/0007-pem-second-entry-one-pipeline.md).
      */
-    public const string CERTIFICATE_MARKER = '-----BEGIN CERTIFICATE-----';
+    public const CERTIFICATE_MARKER = '-----BEGIN CERTIFICATE-----';
 
     /**
      * Every certificate in a bundle, in the order it appears.

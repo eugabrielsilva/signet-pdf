@@ -17,7 +17,7 @@ use LSNepomuceno\Signet\Support\PdfFilters;
  */
 function decoded(string $raw, string $dictionary): ?string
 {
-    return new PdfFilters()->decode($raw, $dictionary);
+    return (new PdfFilters())->decode($raw, $dictionary);
 }
 
 /**
@@ -291,7 +291,7 @@ it('signs a document whose cross-reference stream is compressed with a predictor
  */
 function decodedUnderCeiling(string $raw, string $dictionary, int $ceiling): ?string
 {
-    return new PdfFilters(maximumDecodedBytes: $ceiling)->decode($raw, $dictionary);
+    return (new PdfFilters(maximumDecodedBytes: $ceiling))->decode($raw, $dictionary);
 }
 
 it('refuses a flate stream that expands past the ceiling', function () {

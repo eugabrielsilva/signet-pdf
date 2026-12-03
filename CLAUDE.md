@@ -47,13 +47,15 @@ exists because the other repository keeps numbering upwards from `0038`.
 
 ## Commands
 
-**Everything runs in Docker.** The floor is PHP 8.4 and a development host
-usually carries something older, and the image is also where veraPDF, pyHanko,
-qpdf and `pdfsig` live.
+**Everything runs in Docker.** The supported range is PHP 8.2 to 8.5, each
+version resolves a different dependency tree (8.2 gets Intervention Image 3 and
+Pest 3, 8.4 and up get Symfony 8 and Pest 5), and the image is also where
+veraPDF, pyHanko, qpdf and `pdfsig` live.
 
 ```bash
 docker compose -f .docker/compose.yaml run --rm php composer check
 docker compose -f .docker/compose.yaml run --rm php vendor/bin/pest
+docker compose -f .docker/compose.yaml run --rm php82 composer check
 docker compose -f .docker/compose.yaml run --rm php85 composer check
 ```
 
@@ -115,7 +117,7 @@ directly, which is what lets a host application register them in its own
 container instead.
 
 ```php
-new Signet()->newSignature()->certificate($pfx, $pw)->pdf($path)->profile(...)->sign();
+(new Signet())->newSignature()->certificate($pfx, $pw)->pdf($path)->profile(...)->sign();
 ```
 
 ### Signing, the core
@@ -364,13 +366,18 @@ here.
 - PER-CS via Pint; grouped `use` imports with braces are used throughout.
 - `final readonly` classes by default; fluent setters returning `self`; named
   arguments at call sites.
-- Modern PHP is expected: typed class constants, `#[\SensitiveParameter]` on
-  every password argument, `#[\Override]`, enums instead of class constants.
+- Modern PHP within the floor: `#[\SensitiveParameter]` on every password
+  argument, `#[\Override]` (inert on 8.2, checked from 8.3), enums instead of
+  class constants. **No typed class constants**: they are 8.3, and
+  `phpstan.neon` holds every file to 8.2 through `phpVersion`.
 - **Every file declares `strict_types=1`.** Enforced twice in
   `tests/Project/ArchTest.php`: an arch expectation over `src/`, and a file walk for the
   files that declare no class.
-- **No parentheses around `new` when chaining.** The floor is PHP 8.4, so
-  `new Reader()->parse($der)` is the plain form.
+- **Parentheses around `new` when chaining.** The floor is PHP 8.2, so
+  `(new Reader())->parse($der)` is the form, in code and in every example in
+  the documentation; the unwrapped form is 8.4 and fails to compile on the
+  floor. Pint enforces it (`new_expression_parentheses` in `pint.json`)
+  (docs/decisions/0136-the-floor-is-php-8-2.md).
 - **Never cite a file that does not exist, and write it first.**
   `tests/Project/SpecTest.php` walks every `.php`, `.md` and `.yml` and fails on a path
   that does not resolve. It checks paths, not symbols.

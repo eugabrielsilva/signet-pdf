@@ -73,7 +73,7 @@ final readonly class IncrementalSigner implements PdfSigner
      * being generous is 8 KB of zeroes per signature and the cost of being
      * tight is a document that cannot be signed at all.
      */
-    private const int CONTENTS_HEX_LENGTH = 32768;
+    private const CONTENTS_HEX_LENGTH = 32768;
 
     public function __construct(
         private DocumentReader $reader,
@@ -326,7 +326,7 @@ final readonly class IncrementalSigner implements PdfSigner
             // (docs/decisions/0104-the-regional-layer-is-its-own-namespace.md).
             icpBrasil: $certificate === null
                 ? null
-                : new IcpBrasilReader()->read($certificate->original),
+                : (new IcpBrasilReader())->read($certificate->original),
             skipped: $skipped,
         );
     }

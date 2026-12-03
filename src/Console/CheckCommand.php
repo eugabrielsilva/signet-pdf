@@ -199,7 +199,7 @@ final class CheckCommand extends Command
         try {
             // Through the contract, so this cannot become a second place that
             // opens a connection (invariant 9).
-            new Signet()->transport()->timestamp($url)('');
+            (new Signet())->transport()->timestamp($url)('');
 
             $this->optional($io, 'timestamp authority', true, 'answered');
         } catch (Throwable $exception) {

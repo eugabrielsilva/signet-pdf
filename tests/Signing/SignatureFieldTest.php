@@ -186,7 +186,7 @@ it('decides visibility from the area the field actually has', function (
     //
     // The corners arrive as four values rather than an array so their types are
     // the shape SignatureField declares, without a docblock saying so.
-    expect(new SignatureField('Field', false, 9, 3, [$x0, $y0, $x1, $y1])->isVisible())->toBe($visible);
+    expect((new SignatureField('Field', false, 9, 3, [$x0, $y0, $x1, $y1]))->isVisible())->toBe($visible);
 })->with([
     'empty' => [0.0, 0.0, 0.0, 0.0, false],
     'no width' => [30.0, 100.0, 30.0, 150.0, false],
@@ -208,7 +208,7 @@ it('turns a field rectangle into the placement the seal is drawn with', function
     // order, and an application is expected to normalise it. Two shapes are
     // needed here because in either one alone some corner happens to be the
     // minimum of both pairs, and reading the wrong one would go unnoticed.
-    $placement = new SignatureField('Field', false, 9, 3, [$x0, $y0, $x1, $y1])->placement();
+    $placement = (new SignatureField('Field', false, 9, 3, [$x0, $y0, $x1, $y1]))->placement();
 
     expect($placement->x)->toBe($x)
         ->and($placement->y)->toBe($y)

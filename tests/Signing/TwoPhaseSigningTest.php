@@ -105,7 +105,7 @@ it('hands out the digest the CMS ends up committing to', function () {
         ->pdf(resource('test.pdf'))
         ->prepare();
 
-    $attribute = new Pkcs7Reader()->messageDigest(cmsFor($prepared, $certificate));
+    $attribute = (new Pkcs7Reader())->messageDigest(cmsFor($prepared, $certificate));
 
     assert($attribute !== null);
 
@@ -241,7 +241,7 @@ it('sends the one-shot path through the same seam', function () {
 
     assert($details !== null);
 
-    $attribute = new Pkcs7Reader()->messageDigest($details->rawContents ?? '');
+    $attribute = (new Pkcs7Reader())->messageDigest($details->rawContents ?? '');
 
     assert($attribute !== null);
 

@@ -21,11 +21,11 @@ use LSNepomuceno\Signet\Validation\Pkcs7Reader;
  */
 
 it('reads the policy a signature declares', function () {
-    $signatures = new PdfSignatureExtractor()->extract(
+    $signatures = (new PdfSignatureExtractor())->extract(
         (string) file_get_contents(resource('policy-signed.pdf')),
     );
 
-    $policy = new Pkcs7Reader()->signaturePolicy($signatures[0]['cms']);
+    $policy = (new Pkcs7Reader())->signaturePolicy($signatures[0]['cms']);
 
     expect($policy)->toBe([
         'oid' => '2.999.1.1',

@@ -133,7 +133,7 @@ it('answers nothing for a declaration it does not recognise', function () {
 });
 
 it('names both forms of each key, because the two dictionaries differ', function () {
-    $entries = new PolicyArtifacts()->entriesFor(SignaturePolicy::AdRaV1_4->identifier());
+    $entries = (new PolicyArtifacts())->entriesFor(SignaturePolicy::AdRaV1_4->identifier());
 
     expect($entries)->toHaveCount(3);
 
@@ -156,7 +156,7 @@ it('reads the artefacts from a directory of your own when given one', function (
     Files::write($directory . '/LPA_PAdES.p7s', 'ITS SIGNATURE');
     Files::write($directory . '/policies/PA_PAdES_AD_RA_v1_4.der', 'THE POLICY');
 
-    $entries = new PolicyArtifacts($directory)->entriesFor(SignaturePolicy::AdRaV1_4->identifier());
+    $entries = (new PolicyArtifacts($directory))->entriesFor(SignaturePolicy::AdRaV1_4->identifier());
 
     expect(array_map(static fn($entry): array => $entry->payloads, $entries))
         ->toBe([['THE POLICY'], ['A NEWER LIST'], ['ITS SIGNATURE']]);

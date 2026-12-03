@@ -252,6 +252,6 @@ it('groups objects into runs of consecutive numbers', function () {
     // objects high in it, so declaring them as one would misplace every entry
     // past the gap. The input is deliberately unordered: the offsets arrive
     // keyed by object number in the order they were written, not sorted.
-    expect(new XrefSubsections()->of([7 => 300, 1 => 100, 8 => 400, 2 => 200]))
+    expect((new XrefSubsections())->of([7 => 300, 1 => 100, 8 => 400, 2 => 200]))
         ->toBe([[1 => 100, 2 => 200], [7 => 300, 8 => 400]]);
 });

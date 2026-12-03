@@ -12,6 +12,14 @@ parameters:
     # (docs/decisions/0001-the-core-is-framework-agnostic.md).
     level: max
 
+    # The floor, as a range the analyser holds every file to whatever PHP it
+    # runs on. CI analyses on 8.5, where a typed class constant or another 8.3
+    # construct is valid, so without this the only thing refusing one would be
+    # the 8.2 leg of the suite (docs/decisions/0136-the-floor-is-php-8-2.md).
+    phpVersion:
+        min: 80200
+        max: 80599
+
     paths:
         - samples
         - src
@@ -37,3 +45,14 @@ parameters:
         -
             identifier: property.notFound
             path: tests/*
+        # Pest 3, which is what a PHP 8.2 install resolves, declares `with()`
+        # as taking strings, closures and iterables only, so a dataset of enum
+        # cases or scalars is refused there and accepted by Pest 4 and 5. The
+        # entry is scoped to that one message, and unmatched is not reported
+        # because CI analyses on 8.5, where it never fires
+        # (docs/decisions/0136-the-floor-is-php-8-2.md).
+        -
+            message: '#^Parameter \#1 \.\.\.\$data of method Pest\\PendingCalls\\TestCall::with\(\) expects#'
+            identifier: argument.type
+            path: tests/*
+            reportUnmatched: false

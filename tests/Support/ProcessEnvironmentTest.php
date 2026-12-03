@@ -170,12 +170,12 @@ it('leaves a command given as a path to the process layer', function () {
     // A command built by this package always begins with a bare program name.
     // Anything else is not searched for, because searching would mean looking
     // for a file literally named `/bin/echo` inside each PATH directory.
-    expect(new SymfonyProcessRunner()->run('/bin/echo probe'))->toContain('probe');
+    expect((new SymfonyProcessRunner())->run('/bin/echo probe'))->toContain('probe');
 });
 
 it('reads the program out of a command that begins with whitespace', function () {
     // Not a shape this package builds, and one a caller can hand over. Without
     // the trim the first token is the whitespace itself, and the runner reports
     // a missing binary for a program that is right there.
-    expect(new SymfonyProcessRunner()->run("\n  openssl version"))->toContain('OpenSSL');
+    expect((new SymfonyProcessRunner())->run("\n  openssl version"))->toContain('OpenSSL');
 });

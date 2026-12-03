@@ -55,11 +55,13 @@ reviewer behind it, and each is cheaper now than in a follow-up:
 
 ### 3. Run the gates, in the container
 
-The floor is PHP 8.4 and a development host usually carries something older. The
+The floor is PHP 8.2, each version from 8.2 to 8.5 resolves a different
+dependency tree, and a development host usually carries one of them at most. The
 image is also where veraPDF, pyHanko, qpdf and `pdfsig` live, and a test whose
 tool is missing skips, which `--fail-on-skipped` turns into a failure.
 
 ```bash
+docker compose -f .docker/compose.yaml run --rm php82 composer check
 docker compose -f .docker/compose.yaml run --rm php composer check
 docker compose -f .docker/compose.yaml run --rm php85 composer check
 ```
@@ -106,12 +108,14 @@ lives, and duplicating it means two things to keep in step.
 
 ### 6. Wait for the checks, then merge
 
-Four checks run, and all four must pass:
+Six checks run, and all six must pass:
 
 | Check | What it is |
 |---|---|
-| `PHP 8.4` | `composer check` on the floor version |
-| `PHP 8.5` | `composer check` on the next version |
+| `PHP 8.2` | the suite on the floor version, Intervention Image 3 and Pest 3 |
+| `PHP 8.3` | the suite on Intervention Image 4 and Pest 4 |
+| `PHP 8.4` | the suite on Symfony 8 and Pest 5 |
+| `PHP 8.5` | the suite on the newest version |
 | `Code style and static analysis` | Pint and PHPStan |
 | `Backward compatibility` | the BC checker against the released API |
 

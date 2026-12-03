@@ -102,7 +102,7 @@ it('reads the top-level copy after a revision supersedes the packed one', functi
 });
 
 it('reports an object stream it cannot decode rather than guessing at a body', function () {
-    expect(new ObjectStreamReader()->object('%PDF-1.5\n1 0 obj\n<</Type/ObjStm/N 1/First 4>>\nstream\n', 9, 1))
+    expect((new ObjectStreamReader())->object('%PDF-1.5\n1 0 obj\n<</Type/ObjStm/N 1/First 4>>\nstream\n', 9, 1))
         ->toBeNull();
 });
 
@@ -111,7 +111,7 @@ it('ignores an object the stream does not carry', function () {
     $pdf = packedDocument();
     $document = $reader->read($pdf);
 
-    expect(new ObjectStreamReader()->object($pdf, $document->xref[5], 99))->toBeNull();
+    expect((new ObjectStreamReader())->object($pdf, $document->xref[5], 99))->toBeNull();
 });
 
 it('refuses an object whose stream is not one', function () {
@@ -121,5 +121,5 @@ it('refuses an object whose stream is not one', function () {
     $pdf = packedDocument();
     $document = $reader->read($pdf);
 
-    expect(new ObjectStreamReader()->object($pdf, $document->xref[4], 1))->toBeNull();
+    expect((new ObjectStreamReader())->object($pdf, $document->xref[4], 1))->toBeNull();
 });

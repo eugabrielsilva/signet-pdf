@@ -141,7 +141,7 @@ it('writes no matrix when there is nothing to correct', function () {
 it('behaves as an unrotated page when the document declares no media box', function () {
     // The mapping needs the page's size, and inventing one would put the seal
     // somewhere arbitrary. Landing where it used to is at least predictable.
-    expect(new PageGeometry()->isRotated())->toBeFalse()
+    expect((new PageGeometry())->isRotated())->toBeFalse()
         ->and(PageGeometry::of(90, null)->isRotated())->toBeFalse()
         ->and(PageGeometry::of(90, null)->toUserSpace(60, 400, 120, 60))
         ->toBe([60.0, 400.0, 180.0, 460.0]);

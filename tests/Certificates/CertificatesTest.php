@@ -469,7 +469,7 @@ it('reads an otherName that sits after an arm it does not read', function () {
         'otherName.1 = 2.16.76.1.3.1;FORMAT:ASCII,OCTETSTRING:1401198011144477735000000000000000000',
     );
 
-    $names = new SubjectAlternativeNameReader()->otherNames($pem);
+    $names = (new SubjectAlternativeNameReader())->otherNames($pem);
 
     expect($names)->toHaveKey('2.16.76.1.3.1');
 });
@@ -477,19 +477,19 @@ it('reads an otherName that sits after an arm it does not read', function () {
 it('reads nothing from a certificate whose alternative names carry no otherName', function () {
     $pem = certificateWithAlternativeNames('email = only@example.test', 'DNS = example.test');
 
-    expect(new SubjectAlternativeNameReader()->otherNames($pem))->toBe([]);
+    expect((new SubjectAlternativeNameReader())->otherNames($pem))->toBe([]);
 });
 
 it('reads nothing from a certificate that has no alternative names at all', function () {
     // The extension is optional, and its absence is not an error: a signature
     // from a certificate without one is perfectly valid, it just carries no
     // identity to report.
-    expect(new SubjectAlternativeNameReader()->otherNames(certificateWithAlternativeNames()))->toBe([]);
+    expect((new SubjectAlternativeNameReader())->otherNames(certificateWithAlternativeNames()))->toBe([]);
 });
 
 it('reads nothing from bytes that are not a certificate', function () {
-    expect(new SubjectAlternativeNameReader()->otherNames(''))->toBe([])
-        ->and(new SubjectAlternativeNameReader()->otherNames('not a certificate'))->toBe([]);
+    expect((new SubjectAlternativeNameReader())->otherNames(''))->toBe([])
+        ->and((new SubjectAlternativeNameReader())->otherNames('not a certificate'))->toBe([]);
 });
 
 it('names the file at fault when the certificate and the key arrive separately', function () {
@@ -570,12 +570,12 @@ it('builds the legacy reader with the flag set, not merely of the right class', 
     // that cannot read the bundles it exists for.
     $processes = new FakeProcessRunner();
 
-    $reader = new ReaderFactory(
+    $reader = (new ReaderFactory(
         resolve(CertificateParser::class),
         $processes,
         new LSNepomuceno\Signet\Config\CertificateConfig(legacy: true),
         new TempDirectory(sys_get_temp_dir() . '/signet-factory-' . bin2hex(random_bytes(4)) . '/'),
-    )->make();
+    ))->make();
 
     try {
         $reader->read('not a bundle', 'irrelevant');
@@ -688,7 +688,7 @@ it('leaves a temporary directory it did not create alone', function () {
     // would break every other process on the host.
     $before = fileperms(rtrim(sys_get_temp_dir(), '/')) & 0777;
 
-    new TempDirectory()->path();
+    (new TempDirectory())->path();
 
     expect(fileperms(rtrim(sys_get_temp_dir(), '/')) & 0777)->toBe($before);
 });

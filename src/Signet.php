@@ -356,12 +356,12 @@ final class Signet
         #[\SensitiveParameter]
         string $documentPassword = '',
     ): SignedPdf {
-        return new SignatureFieldMaker(
+        return (new SignatureFieldMaker(
             $this->documentReader(),
             $this->revisionWriter(),
             new SignatureFieldReader($this->documentReader()),
             new CertificationReader($this->documentReader()),
-        )->add(
+        ))->add(
             self::documentBytes($pdfPath),
             $name,
             $placement,
@@ -381,7 +381,7 @@ final class Signet
      */
     public function signatureFields(string|PdfSource $pdfPath): array
     {
-        return new SignatureFieldReader($this->documentReader())->read(self::documentBytes($pdfPath));
+        return (new SignatureFieldReader($this->documentReader()))->read(self::documentBytes($pdfPath));
     }
 
     /**
@@ -475,7 +475,7 @@ final class Signet
 
         $certificate = Pem::certificates($bundle)[0] ?? '';
 
-        return new Validator()->validate($certificate, self::commonName($certificate));
+        return (new Validator())->validate($certificate, self::commonName($certificate));
     }
 
     /**
@@ -527,12 +527,12 @@ final class Signet
 
     public function certificateReader(): CertificateReader
     {
-        return $this->certificateReader ??= new ReaderFactory(
+        return $this->certificateReader ??= (new ReaderFactory(
             new CertificateParser(),
             $this->processes(),
             $this->config->certificate,
             $this->temp(),
-        )->make();
+        ))->make();
     }
 
     public function transport(): SignatureTransport
@@ -600,7 +600,7 @@ final class Signet
         ?bool $usePathEnv,
     ): Certificate {
         if (PemCertificateReader::looksLikePem($contents)) {
-            return new PemCertificateReader(new CertificateParser())->read($contents, $password);
+            return (new PemCertificateReader(new CertificateParser()))->read($contents, $password);
         }
 
         return $this->readCertificate($contents, $password, $usePathEnv);
@@ -619,12 +619,12 @@ final class Signet
             return $this->certificateReader()->read($contents, $password);
         }
 
-        return new ReaderFactory(
+        return (new ReaderFactory(
             new CertificateParser(),
             $this->processes(),
             $this->config->certificate,
             $this->temp(),
-        )->make(usePathEnv: $usePathEnv)->read($contents, $password);
+        ))->make(usePathEnv: $usePathEnv)->read($contents, $password);
     }
 
     /**

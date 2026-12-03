@@ -18,6 +18,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **PHP 8.2 and 8.3 are supported.** The requirement is `>=8.2 <8.6`, down
+  from `>=8.4.1`. Nothing changes for an install already on 8.4 or 8.5:
+  Composer still resolves Symfony 8 and Intervention Image 4 there. An older
+  platform resolves Symfony 7.4 LTS, and on 8.2 Intervention Image 3.11, which
+  the seal renderer now accepts alongside 4.x.
+
+  The floor is 8.2 because `tecnickcom/tc-lib-pdf-sign`, which builds the
+  signature, has never supported anything older. **PHP 8.2 leaves security
+  support on 2026-12-31**; it is supported for hosts that cannot move yet, not
+  recommended. The constraints are wider, not different, so this is a minor
+  release (docs/decisions/0136-the-floor-is-php-8-2.md).
+
+  The examples in the guide are written in the form 8.2 compiles,
+  `(new Signet())->newSignature()`. The unwrapped form they used before is
+  PHP 8.4 syntax and still works there.
+
 ### Fixed
 
 - **PHPStan 2.3 no longer fails the build.** It reads the in-place scaling of

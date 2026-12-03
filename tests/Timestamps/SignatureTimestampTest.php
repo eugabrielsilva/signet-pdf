@@ -82,7 +82,7 @@ it('refuses a token that stamps something else', function () {
     // The imprint is the whole point. A token lifted from another document has
     // a CMS that verifies perfectly and stamps bytes that are not these.
     $signature = reportFor('pades-b-t.pdf')->latest();
-    $token = new TimestampTokenReader()->read($signature->rawContents ?? '');
+    $token = (new TimestampTokenReader())->read($signature->rawContents ?? '');
 
     expect($token)->not->toBeNull();
 
@@ -100,7 +100,7 @@ it('finds no token in a CMS that carries none', function () {
     $cms = $signature->rawContents ?? '';
 
     expect($cms)->not->toBe('')
-        ->and(new TimestampTokenReader()->read($cms))->toBeNull();
+        ->and((new TimestampTokenReader())->read($cms))->toBeNull();
 });
 
 it('classifies from what the document carries, not from what it claims', function () {
@@ -190,7 +190,7 @@ it('reads a generalized time, and refuses a form RFC 3161 does not use', functio
 
     $der = "\x18\x0f" . '20260806034651Z';
     $node = $reader->at($der);
-    $expected = new DateTimeImmutable('2026-08-06 03:46:51', new DateTimeZone('UTC'))->getTimestamp();
+    $expected = (new DateTimeImmutable('2026-08-06 03:46:51', new DateTimeZone('UTC')))->getTimestamp();
 
     expect($node)->not->toBeNull()
         ->and($reader->generalizedTime($der, $node))->toBe($expected);

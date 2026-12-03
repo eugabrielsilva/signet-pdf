@@ -226,7 +226,7 @@ it('stays readable by poppler with the attribute in it', function () {
 
     [$pfxPath, $password] = debugCertificate();
 
-    $path = new Signet(new SignetConfig(new SigningConfig(policy: $policy->identifier())))
+    $path = (new Signet(new SignetConfig(new SigningConfig(policy: $policy->identifier()))))
         ->newSignature()
         ->certificate($pfxPath, $password)
         ->pdf(resource('test.pdf'))
@@ -270,7 +270,7 @@ it('reports a signature that declares more than it carries', function () {
     // Still valid, and that is the point: conformance to a policy is a separate
     // question from whether the signature verifies.
     expect($report->isValid())->toBeTrue()
-        ->and(new PolicyConformance()->check($report, $signature))
+        ->and((new PolicyConformance())->check($report, $signature))
         ->conforms()->toBeFalse()
         ->has(PolicyFinding::SignatureBelowPolicy)->toBeTrue();
 
@@ -306,7 +306,7 @@ it('reports a signature that keeps to the policy it declares', function () {
 
     assert($signature !== null);
 
-    $conformance = new PolicyConformance()->check($report, $signature);
+    $conformance = (new PolicyConformance())->check($report, $signature);
 
     expect($conformance->conforms())->toBeTrue()
         ->and($conformance->findings)->toBe([])
@@ -329,7 +329,7 @@ it('says a signature declaring nothing declares nothing', function () {
 
     assert($signature !== null);
 
-    $conformance = new PolicyConformance()->check($report, $signature);
+    $conformance = (new PolicyConformance())->check($report, $signature);
 
     // It does not conform, for the same reason a certificate that is not
     // ICP-Brasil at all does not: there was nothing to conform to.
@@ -374,7 +374,7 @@ it('reports a policy identifier nobody published', function () {
     // Nothing else is knowable about a policy that is not on the list, so the
     // finding stands alone rather than beside guesses, and it carries the
     // identifier that was not recognised.
-    $conformance = new PolicyConformance()->check($report, $signature);
+    $conformance = (new PolicyConformance())->check($report, $signature);
 
     expect($conformance->findings)->toHaveCount(1)
         ->and($conformance->has(PolicyFinding::UnknownPolicy))->toBeTrue()
@@ -393,7 +393,7 @@ it('reports a digest that disagrees with the policy document', function () {
         uri: $policy->uri(),
     ));
 
-    expect(new PolicyConformance()->check($report, $signature))
+    expect((new PolicyConformance())->check($report, $signature))
         ->has(PolicyFinding::PolicyDigestDisagrees)->toBeTrue()
         ->policy->toBe($policy);
 });
@@ -408,7 +408,7 @@ it('reads the digest case-insensitively, because it is bytes rather than spellin
         uri: $policy->uri(),
     ));
 
-    expect(new PolicyConformance()->check($report, $signature))->conforms()->toBeTrue();
+    expect((new PolicyConformance())->check($report, $signature))->conforms()->toBeTrue();
 });
 
 it('reports a policy that was not in force when the document was signed', function () {
@@ -426,7 +426,7 @@ it('reports a policy that was not in force when the document was signed', functi
         signedAt: $policy->validFrom() - 86400,
     );
 
-    expect(new PolicyConformance()->check($report, $signature))
+    expect((new PolicyConformance())->check($report, $signature))
         ->has(PolicyFinding::PolicyNotInForce)->toBeTrue()
         ->conforms()->toBeFalse();
 });
@@ -517,7 +517,7 @@ it('encodes the hash structure the way the policy document encodes it', function
     foreach (SignaturePolicy::cases() as $policy) {
         $document = $documents[basename($policy->uri())];
 
-        $der = new PolicyAttribute()->encode($policy->identifier());
+        $der = (new PolicyAttribute())->encode($policy->identifier());
 
         $expected = hex2bin($document['algorithm']) . hex2bin('0420') . hex2bin($policy->digest());
 
@@ -536,7 +536,7 @@ it('writes an algorithm identifier with no parameters at all', function () {
     // "implementations MUST generate SHA2 AlgorithmIdentifiers with absent
     // parameters", which is what makes omitting them correct rather than merely
     // conventional.
-    $der = new PolicyAttribute()->encode(SignaturePolicy::AdRbV1_3->identifier());
+    $der = (new PolicyAttribute())->encode(SignaturePolicy::AdRbV1_3->identifier());
 
     // sha256, and then the octet string, with nothing between them.
     expect(bin2hex($der))->toContain('300b0609608648016503040201' . '0420')

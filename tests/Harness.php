@@ -449,12 +449,12 @@ final class Harness
             // unknown.
             TrustVerifier::class => static fn(self $h): object => new TrustVerifier($h->make(TempDirectory::class)),
 
-            CertificateReader::class => static fn(self $h): object => new ReaderFactory(
+            CertificateReader::class => static fn(self $h): object => (new ReaderFactory(
                 $h->make(CertificateParser::class),
                 $h->make(ProcessRunner::class),
                 $h->config->certificate,
                 $h->make(TempDirectory::class),
-            )->make(),
+            ))->make(),
         ];
     }
 

@@ -52,7 +52,7 @@ function signedDeclaring(Declared $policy): string
 {
     [$pfxPath, $password] = debugCertificate();
 
-    return new Signet(new SignetConfig(new SigningConfig(policy: $policy)))
+    return (new Signet(new SignetConfig(new SigningConfig(policy: $policy))))
         ->newSignature()
         ->certificate($pfxPath, $password)
         ->pdf(resource('test.pdf'))

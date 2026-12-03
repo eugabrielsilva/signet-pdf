@@ -7,7 +7,7 @@ name: Samples
 # `Testing\LocalTimestampAuthority`: a sample stamped by an authority that is
 # not a third party proves nothing about one that is (samples/README.md).
 #
-# Anyone with a PHP 8.4 environment can run `composer samples:build` instead.
+# Anyone with a PHP 8.2 or later environment can run `composer samples:build` instead.
 # This exists because a container without outbound access cannot, and because a
 # release step that needs the internet should be reproducible somewhere other
 # than one person's machine.

@@ -55,7 +55,7 @@ final readonly class PdfFilters
      * document security store, which for a busy authority reaches tens of
      * megabytes.
      */
-    public const int MAXIMUM_DECODED_BYTES = 64 * 1024 * 1024;
+    public const MAXIMUM_DECODED_BYTES = 64 * 1024 * 1024;
 
     public function __construct(
         private PdfDictionary $dictionaries = new PdfDictionary(),

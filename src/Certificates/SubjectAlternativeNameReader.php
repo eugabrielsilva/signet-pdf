@@ -31,7 +31,7 @@ use LSNepomuceno\Signet\Validation\Asn1Reader;
 final readonly class SubjectAlternativeNameReader
 {
     /** RFC 5280 §4.2.1.6. */
-    private const string EXTENSION_OID = '2.5.29.17';
+    private const EXTENSION_OID = '2.5.29.17';
 
     public function __construct(private Asn1Reader $reader = new Asn1Reader()) {}
 

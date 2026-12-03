@@ -148,7 +148,7 @@ it('carries the identifier that survives being re-saved', function () {
     // ISO 32000-1 §14.4. A digest changes the moment anybody opens and saves
     // the file; this does not, which is why both are in the receipt.
     expect($signed->receipt()?->documentId)
-        ->toBe(new DocumentReader()->read(Files::read(resource('test.pdf')))->id);
+        ->toBe((new DocumentReader())->read(Files::read(resource('test.pdf')))->id);
 });
 
 it('reads the Brazilian identity out of the certificate that signed', function () {

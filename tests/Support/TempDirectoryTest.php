@@ -19,7 +19,7 @@ use LSNepomuceno\Signet\Support\TempDirectory;
  * See docs/spec/quality-policy.md.
  */
 it('resolves to the system temporary directory, with a trailing separator', function () {
-    $path = new TempDirectory()->path();
+    $path = (new TempDirectory())->path();
 
     $system = rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR);
 
@@ -38,7 +38,7 @@ it('creates the configured directory rather than assuming it exists', function (
     $path = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'signet-temp-' . bin2hex(random_bytes(6));
 
     expect(Files::isDirectory($path))->toBeFalse()
-        ->and(Files::isDirectory(new TempDirectory($path)->path()))->toBeTrue();
+        ->and(Files::isDirectory((new TempDirectory($path))->path()))->toBeTrue();
 
     rmdir($path);
 });
@@ -65,9 +65,9 @@ it('refuses a relative directory instead of writing beside the caller', function
     // The failure this prevents is silent: a relative path is perfectly valid
     // to the filesystem, so the private key lands in the working directory and
     // the call succeeds.
-    new TempDirectory('signet-relative-probe/directory')->path();
+    (new TempDirectory('signet-relative-probe/directory'))->path();
 })->throws(ProcessRunTimeException::class, 'the temporary path must be absolute');
 
 it('refuses a relative file path for the same reason', function () {
-    new TempDirectory('signet-relative-probe-file')->file('.pem');
+    (new TempDirectory('signet-relative-probe-file'))->file('.pem');
 })->throws(ProcessRunTimeException::class, 'the temporary path must be absolute');

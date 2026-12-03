@@ -23,7 +23,7 @@ use RuntimeException;
  */
 final class DebugCertificate
 {
-    public const string PASSWORD = "example's password with special chars: $ & * ? \" '";
+    public const PASSWORD = "example's password with special chars: $ & * ? \" '";
 
     /**
      * @return array{0: string, 1: string} The PFX bytes and its password.

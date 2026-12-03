@@ -54,7 +54,7 @@ final readonly class InterventionSealRenderer implements SealRenderer
         // one shape rather than branching on null at every property.
         $layout ??= new SealLayout();
 
-        $image = $this->manager()->decode($layout->background ?? $this->background());
+        $image = $this->decode($layout->background ?? $this->background());
 
         $lines = $layout->hasLines()
             ? $layout->lines
@@ -85,7 +85,7 @@ final readonly class InterventionSealRenderer implements SealRenderer
 
         $layout ??= new SealLayout();
 
-        $image = $this->manager()->decode($imagePath);
+        $image = $this->decode($imagePath);
 
         $x = $layout->x ?? $this->config->textX;
         $rows = $layout->rows !== [] ? $layout->rows : $this->configuredRows();
@@ -241,17 +241,37 @@ final readonly class InterventionSealRenderer implements SealRenderer
     }
 
     /**
-     * The manager, built on the configured driver.
+     * Decodes a path or a binary string on the configured driver.
      *
      * One place rather than two because the vendor's entry point is the one
      * thing that moved between its major versions: `read()` became `decode()`
      * in Intervention Image 4, and the rest of what this renderer touches is
      * unchanged
      * (docs/decisions/0125-the-seal-renders-on-intervention-image-4.md).
+     *
+     * **Both majors are supported, and the branch is chosen by asking the
+     * manager what it has rather than by a version string.** 4.x requires PHP
+     * 8.3, so a PHP 8.2 install resolves 3.x and every other install resolves
+     * 4.x, and each side runs on its own leg of the CI matrix
+     * (docs/decisions/0136-the-floor-is-php-8-2.md). The method name is looked
+     * up at run time on purpose, and invoked through reflection: the static
+     * analyser sees one major installed and refuses a direct or variable call
+     * to the other. Both majors declare `ImageInterface` as their return type,
+     * and so does this method, so the engine still enforces what the
+     * annotation below tells the analyser.
+     *
+     * @throws \ReflectionException only if a later major removes both names
      */
-    private function manager(): ImageManager
+    private function decode(string $source): ImageInterface
     {
-        return new ImageManager(driver: $this->driver()->create());
+        $manager = new ImageManager(driver: $this->driver()->create());
+
+        $method = in_array('decode', get_class_methods($manager), true) ? 'decode' : 'read';
+
+        /** @var ImageInterface $image */
+        $image = (new \ReflectionMethod($manager, $method))->invoke($manager, $source);
+
+        return $image;
     }
 
 }

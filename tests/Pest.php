@@ -125,7 +125,7 @@ function deleteFiles(string ...$paths): void
  */
 function tempFile(string $extension): string
 {
-    return new TempDirectory()->file($extension);
+    return (new TempDirectory())->file($extension);
 }
 
 /*

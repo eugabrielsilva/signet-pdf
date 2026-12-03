@@ -42,7 +42,7 @@ final readonly class DocTimeStampWriter
      * for, and here it would fail after the signature was already written
      * (docs/decisions/0126-the-placeholder-fits-a-real-certificate.md).
      */
-    private const int CONTENTS_HEX_LENGTH = 32768;
+    private const CONTENTS_HEX_LENGTH = 32768;
 
     public function __construct(
         private DocumentReader $reader,

@@ -175,7 +175,7 @@ final class RevisionWriter
             $body .= $this->appearance->imageObject($imageNumber, $seal, $maskNumber, $profileNumber, $cipher);
 
             $offsets[$profileNumber] = $base + strlen($body);
-            $body .= $this->appearance->profileObject($profileNumber, new SrgbProfile()->bytes(), $cipher);
+            $body .= $this->appearance->profileObject($profileNumber, (new SrgbProfile())->bytes(), $cipher);
 
             if ($seal->isTransparent()) {
                 $offsets[$maskNumber] = $base + strlen($body);

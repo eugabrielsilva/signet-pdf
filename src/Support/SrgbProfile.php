@@ -33,14 +33,14 @@ final readonly class SrgbProfile
      *
      * @var array<string, array{0: float, 1: float}>
      */
-    private const array PRIMARIES = [
+    private const PRIMARIES = [
         'red' => [0.6400, 0.3300],
         'green' => [0.3000, 0.6000],
         'blue' => [0.1500, 0.0600],
     ];
 
     /** @var array{0: float, 1: float} */
-    private const array WHITE_POINT = [0.3127, 0.3290];
+    private const WHITE_POINT = [0.3127, 0.3290];
 
     /**
      * ICC.1:2001-04 §6.1.4: the profile connection space is illuminated by D50,
@@ -49,13 +49,13 @@ final readonly class SrgbProfile
      *
      * @var array{0: float, 1: float, 2: float}
      */
-    private const array CONNECTION_WHITE = [0.9642, 1.0, 0.8249];
+    private const CONNECTION_WHITE = [0.9642, 1.0, 0.8249];
 
     /**
      * ICC v2 has no parametric curve type, so the transfer function ships as a
      * table. The reference profiles sample it at 1024 points.
      */
-    private const int CURVE_POINTS = 1024;
+    private const CURVE_POINTS = 1024;
 
     /**
      * The profile, as the bytes that go into the stream.

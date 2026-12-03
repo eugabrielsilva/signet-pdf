@@ -56,7 +56,7 @@ it('writes nothing when no logger was given', function () {
 it('records the event and what the allowlist permits', function () {
     $logger = recordingLogger();
 
-    new SigningLog($logger)->record(SigningEvent::SignatureApplied, [
+    (new SigningLog($logger))->record(SigningEvent::SignatureApplied, [
         'profile' => 'pades-b-lt',
         'signer' => 'Test Certificate',
     ]);
@@ -75,7 +75,7 @@ it('drops everything the allowlist does not name', function (string $key) {
     // log file. This asserts the shape rather than the list.
     $logger = recordingLogger();
 
-    new SigningLog($logger)->record(SigningEvent::SignatureApplied, [$key => 'a secret']);
+    (new SigningLog($logger))->record(SigningEvent::SignatureApplied, [$key => 'a secret']);
 
     expect($logger->lines[0]['context'])->toBe(['event' => 'signature.applied']);
 })->with([
@@ -95,7 +95,7 @@ it('drops an object arriving under a permitted name', function () {
     // and the format is the host's choice rather than ours.
     $logger = recordingLogger();
 
-    new SigningLog($logger)->record(SigningEvent::SignatureApplied, [
+    (new SigningLog($logger))->record(SigningEvent::SignatureApplied, [
         'signer' => new stdClass(),
     ]);
 

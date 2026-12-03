@@ -105,7 +105,7 @@ Rationale and alternatives: [0104](../decisions/0104-the-regional-layer-is-its-o
 **A closed set of values is an enum.** A class constant is for the case where
 exactly one value can ever exist, and for nothing else.
 
-PHP has had enums since 8.1 and this package's floor is 8.4, so a set of related
+PHP has had enums since 8.1 and this package's floor is 8.2, so a set of related
 constants is a type the language will check for you that has been written as a
 set of integers it will not.
 

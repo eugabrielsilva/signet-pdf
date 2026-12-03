@@ -32,7 +32,7 @@ final readonly class XrefStreamWriter
      * Four bytes of offset reach 4 GB, past any document this signer will be
      * handed, and a fixed width keeps the rows addressable by multiplication.
      */
-    private const array WIDTHS = [1, 4, 2];
+    private const WIDTHS = [1, 4, 2];
 
     public function __construct(
         private XrefSubsections $subsections = new XrefSubsections(),

@@ -152,7 +152,7 @@ as, so catching the general failure still works.
 ```php
 use LSNepomuceno\Signet\Signet;
 
-$signed = new Signet()->newSignature()
+$signed = (new Signet())->newSignature()
     ->certificate($pfxPath, $password)
     ->pdf($pdfPath)
     ->info(name: 'Lucas', reason: 'Contract')
@@ -184,7 +184,7 @@ it, a raw signature comes back, and the CMS is assembled around it
 ([0120](../decisions/0120-a-key-can-live-outside-the-process.md)):
 
 ```php
-$signed = new Signet(signingKey: $key)->newSignature()
+$signed = (new Signet(signingKey: $key))->newSignature()
     ->certificatePublic($certificatePem)
     ->pdf($path)
     ->profile(SignatureProfile::PadesBT)

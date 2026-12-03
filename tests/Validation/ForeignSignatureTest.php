@@ -64,7 +64,7 @@ it('finds the byte range when the producer puts a space before the array', funct
     // unsigned. Invariant 4 covers exactly this and was written for the
     // signing side only.
     expect($contents)->toContain('/ByteRange [0 ')
-        ->and(new PdfSignatureExtractor()->extract($contents))->toHaveCount(1);
+        ->and((new PdfSignatureExtractor())->extract($contents))->toHaveCount(1);
 });
 
 it('reads the sub-filter when the producer writes it after the byte range', function () {
@@ -75,7 +75,7 @@ it('reads the sub-filter when the producer writes it after the byte range', func
     // /Contents first, which puts /SubFilter after the /ByteRange. Key order
     // inside a dictionary carries no meaning, so both are correct and only one
     // of them was being read.
-    $entry = new PdfSignatureExtractor()->extract($contents)[0];
+    $entry = (new PdfSignatureExtractor())->extract($contents)[0];
 
     expect($entry['subFilter'])->toBe('ETSI.CAdES.detached')
         ->and($entry['isTimestamp'])->toBeFalse();
@@ -113,7 +113,7 @@ function documentReservingMoreThanWeDo(int $width = 131_072): array
 {
     [$contents] = foreignSigned();
 
-    $extracted = new PdfSignatureExtractor()->extract($contents);
+    $extracted = (new PdfSignatureExtractor())->extract($contents);
     $payload = str_pad(bin2hex($extracted[0]['cms']), $width, '0');
 
     $head = "%PDF-1.7\n1 0 obj\n<</Type/Sig/Filter/Adobe.PPKLite/SubFilter/ETSI.CAdES.detached/ByteRange[0 ";
@@ -143,7 +143,7 @@ it('reads a signature whose placeholder is wider than the one this package reser
     // (docs/decisions/0126-the-placeholder-fits-a-real-certificate.md).
     [$document, $width] = documentReservingMoreThanWeDo();
 
-    $extracted = new PdfSignatureExtractor()->extract($document);
+    $extracted = (new PdfSignatureExtractor())->extract($document);
 
     expect($extracted)->toHaveCount(1)
         // The construction is a well-formed signature rather than a contrivance

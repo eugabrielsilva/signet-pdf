@@ -2,7 +2,7 @@
 #
 # The PHP version is parameterized so any cell of the CI matrix can be
 # reproduced locally. The development host does not need the target version
-# installed, which is the normal case here: this package's floor is 8.4 and a
+# installed, which is the normal case here: this package spans 8.2 to 8.5 and a
 # distribution PHP is usually older.
 ARG PHP_VERSION=8.4
 

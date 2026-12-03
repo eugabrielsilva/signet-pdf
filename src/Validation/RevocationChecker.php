@@ -36,7 +36,7 @@ final readonly class RevocationChecker
      * The key type comes from the key itself, so only the digest is needed:
      * RSA and ECDSA with the same digest map to the same constant.
      */
-    private const array DIGESTS = [
+    private const DIGESTS = [
         '1.2.840.113549.1.1.5' => OPENSSL_ALGO_SHA1,
         '1.2.840.113549.1.1.11' => OPENSSL_ALGO_SHA256,
         '1.2.840.113549.1.1.12' => OPENSSL_ALGO_SHA384,
@@ -48,7 +48,7 @@ final readonly class RevocationChecker
     ];
 
     /** id-pkix-ocsp-basic, RFC 6960 §4.2.1. */
-    private const string BASIC_RESPONSE = '1.3.6.1.5.5.7.48.1.1';
+    private const BASIC_RESPONSE = '1.3.6.1.5.5.7.48.1.1';
 
     public function __construct(
         private Asn1Reader $asn1 = new Asn1Reader(),

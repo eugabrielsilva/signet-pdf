@@ -91,7 +91,7 @@ it('takes the earliest expiry in the chain, not the leaf', function () {
 it('says a horizon is unanswerable rather than never', function () {
     expect(detailsExpiring([signerExpiring(null)])->verifiableUntil())->toBeNull()
         ->and(detailsExpiring([])->verifiableUntil())->toBeNull()
-        ->and(new SignatureReport([])->verifiableUntil())->toBeNull();
+        ->and((new SignatureReport([]))->verifiableUntil())->toBeNull();
 });
 
 it('lets an archive timestamp renew the document horizon', function () {

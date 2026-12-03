@@ -44,7 +44,7 @@ final readonly class SodiumEncrypter implements Encrypter
      * be a second format rather than another choice of this one
      * (docs/spec/conventions.md).
      */
-    public const string PREFIX = 'signet.v2.';
+    public const PREFIX = 'signet.v2.';
 
     /**
      * @throws EncryptionException When the key is not the length libsodium

@@ -40,7 +40,7 @@ final readonly class CertificateVault
      * The cipher the previous envelope used, kept because keys of its length
      * are still opened. New material does not go through it.
      */
-    public const Cipher CIPHER = Cipher::Aes128Cbc;
+    public const CIPHER = Cipher::Aes128Cbc;
 
     private function __construct(private Encrypter $encrypter) {}
 

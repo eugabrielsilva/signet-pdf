@@ -42,7 +42,7 @@ it('authenticates the version marker rather than merely carrying it', function (
     $body = substr($sealed, strlen(SodiumEncrypter::PREFIX));
     $relabelled = 'signet.v9.' . $body;
 
-    expect(fn() => new SodiumEncrypter($key)->decryptString($relabelled))
+    expect(fn() => (new SodiumEncrypter($key))->decryptString($relabelled))
         ->toThrow(EncryptionException::class);
 });
 
@@ -68,9 +68,9 @@ it('refuses a ciphertext that was edited', function () {
 });
 
 it('refuses a payload sealed under another key', function () {
-    $sealed = new SodiumEncrypter(SodiumEncrypter::generateKey())->encryptString('secret');
+    $sealed = (new SodiumEncrypter(SodiumEncrypter::generateKey()))->encryptString('secret');
 
-    expect(fn() => new SodiumEncrypter(SodiumEncrypter::generateKey())->decryptString($sealed))
+    expect(fn() => (new SodiumEncrypter(SodiumEncrypter::generateKey()))->decryptString($sealed))
         ->toThrow(EncryptionException::class);
 });
 
@@ -203,7 +203,7 @@ const LEGACY_KEY = "\x01\x01\x01\x01\x01\x01\x01\x01\x01\x01\x01\x01\x01\x01\x01
 const LEGACY_ENVELOPE = 'eyJpdiI6IkFnSUNBZ0lDQWdJQ0FnSUNBZ0lDQWc9PSIsInZhbHVlIjoiam8wKzdWRFl4V2hISWZBUEJVTGhUYmFSLzRlWTZuY2R5cFpOYlZhTDZzYz0iLCJtYWMiOiJkOTdlOWYzYWZhYTI2YzQyZDU4YTRlYzcyODIwODg4Mjg3Njc4MDhjNDQ5NTYwNDM1YzA3NzdjOGUwYjE3NDM0IiwidGFnIjoiIn0=';
 
 it('opens an envelope written down rather than one it wrote a moment ago', function () {
-    expect(new OpensslEncrypter(LEGACY_KEY, Cipher::Aes128Cbc)->decryptString(LEGACY_ENVELOPE))
+    expect((new OpensslEncrypter(LEGACY_KEY, Cipher::Aes128Cbc))->decryptString(LEGACY_ENVELOPE))
         ->toBe('the certificate bytes');
 });
 
@@ -237,7 +237,7 @@ it('refuses an envelope whose vector is the wrong length', function () {
         'tag' => '',
     ], JSON_UNESCAPED_SLASHES));
 
-    expect(fn() => new OpensslEncrypter($key, Cipher::Aes128Cbc)->decryptString($envelope))
+    expect(fn() => (new OpensslEncrypter($key, Cipher::Aes128Cbc))->decryptString($envelope))
         ->toThrow(EncryptionException::class, 'malformed initialisation vector');
 });
 
@@ -255,19 +255,19 @@ it('refuses a ciphertext the cipher cannot read, after the mac has passed', func
         'tag' => '',
     ], JSON_UNESCAPED_SLASHES));
 
-    expect(fn() => new OpensslEncrypter($key, Cipher::Aes128Cbc)->decryptString($envelope))
+    expect(fn() => (new OpensslEncrypter($key, Cipher::Aes128Cbc))->decryptString($envelope))
         ->toThrow(EncryptionException::class, 'the cipher refused the payload');
 });
 
 it('refuses an envelope missing a field it needs', function () {
     $envelope = base64_encode((string) json_encode(['iv' => 'AAAA', 'value' => 'BBBB'], JSON_UNESCAPED_SLASHES));
 
-    expect(fn() => new OpensslEncrypter(LEGACY_KEY, Cipher::Aes128Cbc)->decryptString($envelope))
+    expect(fn() => (new OpensslEncrypter(LEGACY_KEY, Cipher::Aes128Cbc))->decryptString($envelope))
         ->toThrow(EncryptionException::class, 'missing a required field');
 });
 
 it('refuses a payload that is base64 and is not an envelope', function () {
-    expect(fn() => new OpensslEncrypter(LEGACY_KEY, Cipher::Aes128Cbc)->decryptString(base64_encode('"a string"')))
+    expect(fn() => (new OpensslEncrypter(LEGACY_KEY, Cipher::Aes128Cbc))->decryptString(base64_encode('"a string"')))
         ->toThrow(EncryptionException::class, 'not a valid envelope');
 });
 
@@ -276,6 +276,6 @@ it('names a payload that is not base64 rather than decoding what it can', functi
     // whatever is left, so the failure would surface two steps later as "not a
     // valid envelope" and send the reader looking for a corrupted field rather
     // than at the string they passed in.
-    expect(fn() => new OpensslEncrypter(LEGACY_KEY, Cipher::Aes128Cbc)->decryptString('!!!!'))
+    expect(fn() => (new OpensslEncrypter(LEGACY_KEY, Cipher::Aes128Cbc))->decryptString('!!!!'))
         ->toThrow(EncryptionException::class, 'the payload is not valid base64');
 });

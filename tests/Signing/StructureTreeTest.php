@@ -196,7 +196,7 @@ it('leaves a parent tree it cannot extend safely alone', function () {
     $reader = resolve(DocumentReader::class);
     $document = $reader->read($pdf);
 
-    expect(new StructureTreeWriter($reader)->plan($pdf, $document, 20, 3, 21))->toBeNull();
+    expect((new StructureTreeWriter($reader))->plan($pdf, $document, 20, 3, 21))->toBeNull();
 });
 
 it('keeps the signature valid with the extra objects in the revision', function () {

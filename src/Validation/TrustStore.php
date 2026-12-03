@@ -28,7 +28,7 @@ final readonly class TrustStore
     /**
      * The extensions a CA bundle ships under. All three hold PEM.
      */
-    private const array EXTENSIONS = ['pem', 'crt', 'cer'];
+    private const EXTENSIONS = ['pem', 'crt', 'cer'];
 
     /**
      * @param  list<string>  $certificates  Root certificates in PEM form.

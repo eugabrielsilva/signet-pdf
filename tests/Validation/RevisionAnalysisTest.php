@@ -99,7 +99,7 @@ it('records where the revision sits and which objects it defines', function () {
     $signed = signedForRevisions();
     $pdf = withAppendedRevision($signed, '<</Type/Annot>>');
 
-    $diffs = new RevisionAnalyzer()->after($pdf, strlen($signed));
+    $diffs = (new RevisionAnalyzer())->after($pdf, strlen($signed));
     $lastMarker = strrpos($pdf, '%%EOF');
 
     expect($lastMarker)->toBeInt();
@@ -118,7 +118,7 @@ it('reports bytes past the last end-of-file marker rather than dropping them', f
     $signed = signedForRevisions();
     $pdf = $signed . "\n999 0 obj\n<</Type/Annot>>\nendobj\n";
 
-    $diffs = new RevisionAnalyzer()->after($pdf, strlen($signed));
+    $diffs = (new RevisionAnalyzer())->after($pdf, strlen($signed));
 
     expect($diffs)->toHaveCount(1)
         ->and($diffs[0]->touched(RevisionChange::Annotations))->toBeTrue();
@@ -127,9 +127,9 @@ it('reports bytes past the last end-of-file marker rather than dropping them', f
 it('says nothing about a document nothing was appended to', function () {
     $signed = signedForRevisions();
 
-    expect(new RevisionAnalyzer()->after($signed, strlen($signed)))->toBe([])
+    expect((new RevisionAnalyzer())->after($signed, strlen($signed)))->toBe([])
         // Past the end is not a revision either.
-        ->and(new RevisionAnalyzer()->after($signed, strlen($signed) + 10))->toBe([]);
+        ->and((new RevisionAnalyzer())->after($signed, strlen($signed) + 10))->toBe([]);
 });
 
 it('treats only the changes a further signature makes as its machinery', function () {

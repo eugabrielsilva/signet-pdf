@@ -16,7 +16,7 @@ use LSNepomuceno\Signet\Signing\Cades\PolicyAttribute;
  * (docs/decisions/0121-a-signature-can-declare-an-icp-brasil-policy.md).
  */
 it('encodes the identifier, the hash and the qualifier', function () {
-    $der = new PolicyAttribute()->encode(new SignaturePolicy(
+    $der = (new PolicyAttribute())->encode(new SignaturePolicy(
         oid: '2.16.76.1.7.1.11.1.3',
         digestAlgorithm: 'sha256',
         digest: str_repeat('ab', 32),
@@ -35,14 +35,14 @@ it('encodes the identifier, the hash and the qualifier', function () {
 });
 
 it('leaves the qualifier out when the policy names no document', function () {
-    $withUri = new PolicyAttribute()->encode(new SignaturePolicy(
+    $withUri = (new PolicyAttribute())->encode(new SignaturePolicy(
         oid: '2.16.76.1.7.1.11.1.3',
         digestAlgorithm: 'sha256',
         digest: str_repeat('ab', 32),
         uri: 'http://example.invalid/policy.der',
     ));
 
-    $without = new PolicyAttribute()->encode(new SignaturePolicy(
+    $without = (new PolicyAttribute())->encode(new SignaturePolicy(
         oid: '2.16.76.1.7.1.11.1.3',
         digestAlgorithm: 'sha256',
         digest: str_repeat('ab', 32),
@@ -55,7 +55,7 @@ it('leaves the qualifier out when the policy names no document', function () {
 });
 
 it('refuses a digest algorithm it cannot name', function () {
-    $encode = fn(): string => new PolicyAttribute()->encode(new SignaturePolicy(
+    $encode = fn(): string => (new PolicyAttribute())->encode(new SignaturePolicy(
         oid: '2.16.76.1.7.1.11.1.3',
         digestAlgorithm: 'whirlpool',
         digest: str_repeat('ab', 32),
@@ -65,7 +65,7 @@ it('refuses a digest algorithm it cannot name', function () {
 });
 
 it('refuses a digest that is not hexadecimal', function () {
-    $encode = fn(): string => new PolicyAttribute()->encode(new SignaturePolicy(
+    $encode = fn(): string => (new PolicyAttribute())->encode(new SignaturePolicy(
         oid: '2.16.76.1.7.1.11.1.3',
         digestAlgorithm: 'sha256',
         digest: 'not hexadecimal',
@@ -84,17 +84,17 @@ it('omits the parameters in a signature a document actually carries', function (
 
     [$pfxPath, $password] = debugCertificate();
 
-    $signed = new LSNepomuceno\Signet\Signet(
+    $signed = (new LSNepomuceno\Signet\Signet(
         new LSNepomuceno\Signet\Config\SignetConfig(
             new LSNepomuceno\Signet\Config\SigningConfig(policy: $policy->identifier()),
         ),
-    )
+    ))
         ->newSignature()
         ->certificate($pfxPath, $password)
         ->pdf(resource('test.pdf'))
         ->sign();
 
-    $cms = new LSNepomuceno\Signet\Validation\PdfSignatureExtractor()
+    $cms = (new LSNepomuceno\Signet\Validation\PdfSignatureExtractor())
         ->extract($signed->contents())[0]['cms'];
 
     expect(bin2hex($cms))->toContain('300b0609608648016503040201')

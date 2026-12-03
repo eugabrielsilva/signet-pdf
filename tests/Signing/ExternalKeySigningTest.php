@@ -74,7 +74,7 @@ function externalKey(string $privateKeyPem, SignatureEncoding $encoding = Signat
  */
 function publicCertificate(string $bundle): Certificate
 {
-    return new PemCertificateReader(new CertificateParser())->readPublic(Pem::certificates($bundle)[0]);
+    return (new PemCertificateReader(new CertificateParser()))->readPublic(Pem::certificates($bundle)[0]);
 }
 
 /**
@@ -117,13 +117,13 @@ it('produces the same CMS as the key in the bundle would', function () {
     $config = new SigningConfig();
     $transport = resolve(SignatureTransport::class);
 
-    $here = new CadesBuilder($config, $transport)->build($content, $certificate, SignatureProfile::PadesBB);
+    $here = (new CadesBuilder($config, $transport))->build($content, $certificate, SignatureProfile::PadesBB);
 
-    $elsewhere = new CadesBuilder(
+    $elsewhere = (new CadesBuilder(
         $config,
         $transport,
         key: externalKey(bundledKey($certificate->original, $password)),
-    )->build($content, publicCertificate($certificate->original), SignatureProfile::PadesBB);
+    ))->build($content, publicCertificate($certificate->original), SignatureProfile::PadesBB);
 
     // Byte for byte, and that is not a coincidence: a PAdES baseline signature
     // carries no signing-time attribute (the /M entry holds it), and RSA
@@ -139,13 +139,13 @@ it('binds the certificate that signed, in the attribute PAdES requires', functio
     $certificate = resolve(LSNepomuceno\Signet\Contracts\CertificateReader::class)->read($pfx, $password);
     $key = externalKey(bundledKey($certificate->original, $password));
 
-    $cms = new CadesBuilder(new SigningConfig(), resolve(SignatureTransport::class), key: $key)
+    $cms = (new CadesBuilder(new SigningConfig(), resolve(SignatureTransport::class), key: $key))
         ->build('covered bytes', publicCertificate($certificate->original), SignatureProfile::PadesBB);
 
     // The defect this path can introduce and nothing else can: an ESS
     // attribute describing a certificate other than the one that signed makes
     // a signature every reader refuses, and it would be invisible here.
-    $embedded = new Pkcs7Reader()->certificates($cms);
+    $embedded = (new Pkcs7Reader())->certificates($cms);
 
     expect($embedded)->not->toBeEmpty()
         // 1.2.840.113549.1.9.16.2.47, signing-certificate-v2.

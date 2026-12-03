@@ -128,7 +128,7 @@ it('reads a bundle from a file and from a directory', function () {
     // A directory is read and concatenated rather than handed to OpenSSL as a
     // CA path: that form needs the hashed symlinks c_rehash creates, and a
     // directory of plain files silently verifies nothing.
-    $directory = new LSNepomuceno\Signet\Support\TempDirectory()->path() . '-trust';
+    $directory = (new LSNepomuceno\Signet\Support\TempDirectory())->path() . '-trust';
     @mkdir($directory, 0o755, true);
 
     // One certificate per extension a CA bundle ships under, and one file that

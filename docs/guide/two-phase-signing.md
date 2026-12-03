@@ -728,7 +728,7 @@ Bind it and sign through the ordinary entry point. The certificate arrives
 through `certificatePublic()`, because there is no key to read:
 
 ```php
-$signed = new Signet(signingKey: new TokenKey(...))->newSignature()
+$signed = (new Signet(signingKey: new TokenKey(...)))->newSignature()
     ->certificatePublic($certificatePem)
     ->pdf('/path/contract.pdf')
     ->profile(SignatureProfile::PadesBT)
@@ -756,13 +756,13 @@ round trip with no certificate and no network:
 ```php
 $signer = new FakePdfSigner();
 
-$prepared = new Signet(signer: $signer)->newSignature()
+$prepared = (new Signet(signer: $signer))->newSignature()
     ->pdf('/path/contract.pdf')
     ->prepare();
 
 $signer->assertPrepared();
 
-new Signet(signer: $signer)->complete($prepared, $cmsFromYourService);
+(new Signet(signer: $signer))->complete($prepared, $cmsFromYourService);
 
 $signer->assertCompleted();
 ```

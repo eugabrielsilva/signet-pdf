@@ -184,8 +184,8 @@ and for reading what each one should show. **Regenerate and re-check them after
 any change to `src/Signing/`**. Poppler's `pdfsig` has caught bugs the suite
 passed straight through.
 
-The package targets PHP 8.4 and 8.5. Your machine almost certainly runs an
-older PHP, so `.docker/` is not a convenience here but the normal way to run
+The package targets PHP 8.2 to 8.5, and each version resolves a different
+dependency tree. Your machine runs at most one of them, so `.docker/` is not a convenience here but the normal way to run
 anything: it also carries veraPDF, pyHanko, qpdf and `pdfsig`, which several
 gates depend on.
 

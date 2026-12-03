@@ -475,7 +475,7 @@ it('names every entry point on the front page', function () {
     $readme = (string) file_get_contents(dirname(__DIR__, 2) . '/README.md');
     $missing = [];
 
-    foreach (new ReflectionClass(LSNepomuceno\Signet\Signet::class)->getMethods() as $method) {
+    foreach ((new ReflectionClass(LSNepomuceno\Signet\Signet::class))->getMethods() as $method) {
         // Infrastructure a consumer never calls on purpose, plus the accessors
         // that exist so a host container can reach a collaborator. The builder
         // appears in every example rather than by name.

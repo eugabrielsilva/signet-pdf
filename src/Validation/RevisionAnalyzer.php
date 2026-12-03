@@ -37,7 +37,7 @@ final readonly class RevisionAnalyzer
      * dictionary is reported as a signature rather than as an annotation it
      * also mentions.
      */
-    private const array MARKERS = [
+    private const MARKERS = [
         '/\/Type\s*\/DocTimeStamp/' => RevisionChange::TimestampAdded,
         '/\/Type\s*\/Sig\b/' => RevisionChange::SignatureAdded,
         '/\/Type\s*\/DSS\b/' => RevisionChange::SecurityStoreWritten,

@@ -7,9 +7,9 @@ nothing to register.
 
 ## Requirements
 
-**PHP 8.4.1 to 8.5.** The floor is 8.4.1 rather than 8.4 because
-`symfony/process` 8.1.0 requires it, so a platform of 8.4.0 cannot resolve this
-package at all.
+**PHP 8.2 to 8.5.** The floor is set by `tecnickcom/tc-lib-pdf-sign`, which
+builds the signature and has never supported anything older. PHP 8.2 leaves
+security support on 2026-12-31, so prefer 8.3 or later where you can choose.
 
 **Seven extensions**, all of them commonly present: `ext-openssl`, `ext-sodium`,
 `ext-gd`, `ext-mbstring`, `ext-zlib`, `ext-fileinfo` and `ext-json`.
@@ -49,7 +49,7 @@ report every signature as invalid, in silence.
 ```php
 use LSNepomuceno\Signet\Signet;
 
-$signed = new Signet()->newSignature()
+$signed = (new Signet())->newSignature()
     ->certificate('/path/certificate.pfx', $password)
     ->pdf('/path/contract.pdf')
     ->info(name: 'Lucas Nepomuceno', reason: 'Contract')
@@ -65,7 +65,7 @@ is an appearance and not part of the cryptography: see
 ## Reading it back
 
 ```php
-$report = new Signet()->validate('/path/contract-signed.pdf');
+$report = (new Signet())->validate('/path/contract-signed.pdf');
 
 $report->isValid();   // true: the CMS verifies against the bytes it covers
 $report->count();     // 1

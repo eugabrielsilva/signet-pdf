@@ -190,7 +190,7 @@ it('reports a broken digest without calling the signature invalid', function (st
 
     expect($details->has(ValidationFinding::WeakDigestAlgorithm))->toBeTrue()
         ->and($details->verified)->toBeTrue()
-        ->and(new SignatureReport([$details])->isValid())->toBeTrue();
+        ->and((new SignatureReport([$details]))->isValid())->toBeTrue();
 })->with(['md5', 'sha1', 'SHA1']);
 
 it('says nothing about a digest that is fine, or one it could not read', function (?string $algorithm) {

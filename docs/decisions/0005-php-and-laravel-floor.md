@@ -1,7 +1,8 @@
 # 0005: PHP 8.4 and Laravel 13 as the floor
 
 **Status:** accepted, implemented. Revised once during the work: the first
-answer was Laravel 12.
+answer was Laravel 12. The PHP floor is superseded on 2026-12-03 by
+docs/decisions/0136-the-floor-is-php-8-2.md, see the outcome below.
 
 ## Context
 
@@ -79,3 +80,18 @@ installed one.
 
 The constraint is now `>=8.4.1 <8.6`. The Laravel package carries the same
 `>=8.4` and the same latent problem; it is worth checking there.
+
+## Outcome, 2026-12-03: the floor is 8.2
+
+The floor moved down to `>=8.2 <8.6`
+(docs/decisions/0136-the-floor-is-php-8-2.md). The Laravel half of this record
+no longer applies to this package, which has no framework axis.
+
+**The argument above about Pest majors was right and is now overridden rather
+than refuted.** An 8.2 floor puts Pest 3 on the 8.2 leg, Pest 4 on 8.3 and
+Pest 5 on 8.4 and 8.5, which is three majors where this record wanted one. It
+cost one test change and one scoped PHPStan ignore, measured rather than
+predicted, and 0136 records why that was judged worth paying.
+
+The 8.4.1 point in the outcome above went away with it: Symfony 7.4 requires
+`>=8.2`, so no patch release of a supported minor is excluded.

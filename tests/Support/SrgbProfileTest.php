@@ -58,7 +58,7 @@ function iccNumbers(string $element): array
 }
 
 it('declares a header a reader can walk', function () {
-    $profile = new SrgbProfile()->bytes();
+    $profile = (new SrgbProfile())->bytes();
 
     /** @var array{1: int} $size */
     $size = unpack('N', substr($profile, 0, 4));
@@ -73,7 +73,7 @@ it('declares a header a reader can walk', function () {
 });
 
 it('carries the tags a matrix profile needs, and no more', function () {
-    $tags = iccTags(new SrgbProfile()->bytes());
+    $tags = iccTags((new SrgbProfile())->bytes());
 
     expect(array_keys($tags))->toEqualCanonicalizing([
         'desc', 'cprt', 'wtpt', 'chad', 'rXYZ', 'gXYZ', 'bXYZ', 'rTRC', 'gTRC', 'bTRC',
@@ -83,7 +83,7 @@ it('carries the tags a matrix profile needs, and no more', function () {
 it('writes the tone curve once and points three tags at it', function () {
     // ICC.1 §7.3 allows shared tag data, and the curve is 2 KB of the profile's
     // 2.6 KB. Writing it per channel would triple the profile for nothing.
-    $tags = iccTags(new SrgbProfile()->bytes());
+    $tags = iccTags((new SrgbProfile())->bytes());
 
     expect($tags['gTRC'][0])->toBe($tags['rTRC'][0])
         ->and($tags['bTRC'][0])->toBe($tags['rTRC'][0]);
@@ -93,7 +93,7 @@ it('computes the colorants the published sRGB profile carries', function () {
     // The check that matters. These are the D50-adapted primaries every sRGB
     // profile in circulation holds, and they are what this class has to arrive
     // at from the chromaticities in IEC 61966-2-1 alone.
-    $tags = iccTags(new SrgbProfile()->bytes());
+    $tags = iccTags((new SrgbProfile())->bytes());
 
     $expected = [
         'rXYZ' => [0.4360, 0.2225, 0.0139],
@@ -115,7 +115,7 @@ it('computes the colorants the published sRGB profile carries', function () {
 it('adapts white with the Bradford matrix, exactly', function () {
     // Unlike the colorants this one is a straight matrix product of published
     // constants, so it matches the reference to every digit it prints.
-    $tags = iccTags(new SrgbProfile()->bytes());
+    $tags = iccTags((new SrgbProfile())->bytes());
 
     expect(array_map(
         static fn(float $value): float => round($value, 4),
@@ -124,7 +124,7 @@ it('adapts white with the Bradford matrix, exactly', function () {
 });
 
 it('samples the transfer function from black to white, without turning back', function () {
-    $tags = iccTags(new SrgbProfile()->bytes());
+    $tags = iccTags((new SrgbProfile())->bytes());
 
     /** @var array{1: int} $points */
     $points = unpack('N', substr($tags['rTRC'][1], 8, 4));
@@ -147,5 +147,5 @@ it('produces the same bytes every time', function () {
     // The profile is derived from constants, so two signed documents differing
     // in their colour profile would be noise in a diff. It is also what lets
     // the seal's bytes be compared at all.
-    expect(new SrgbProfile()->bytes())->toBe(new SrgbProfile()->bytes());
+    expect((new SrgbProfile())->bytes())->toBe((new SrgbProfile())->bytes());
 });

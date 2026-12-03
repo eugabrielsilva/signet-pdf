@@ -34,7 +34,7 @@ final readonly class SigningLog
      *
      * @var list<string>
      */
-    public const array ALLOWED = [
+    public const ALLOWED = [
         'event',
         'profile',
         'field',

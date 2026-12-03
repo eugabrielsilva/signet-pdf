@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img alt="PHP" src="https://img.shields.io/badge/php-8.4.1%20%E2%80%93%208.5-777bb4?style=flat-square&logo=php&logoColor=white">
+  <img alt="PHP" src="https://img.shields.io/badge/php-8.2%20%E2%80%93%208.5-777bb4?style=flat-square&logo=php&logoColor=white">
   <img alt="PAdES" src="https://img.shields.io/badge/pades-b--b%20%E2%80%93%20b--lta-1f7a3d?style=flat-square">
   <img alt="PHPStan" src="https://img.shields.io/badge/phpstan-level%20max-2a2a2a?style=flat-square">
   <img alt="Type coverage" src="https://img.shields.io/badge/type%20coverage-100%25-1f7a3d?style=flat-square">
@@ -56,7 +56,7 @@ reports what the environment can actually do before anything is signed.
 use LSNepomuceno\Signet\Signet;
 use LSNepomuceno\Signet\Enums\SignatureProfile;
 
-$signed = new Signet()->newSignature()
+$signed = (new Signet())->newSignature()
     ->certificate('/path/certificate.pfx', $password)
     ->pdf('/path/contract.pdf')
     ->info(name: 'Lucas Nepomuceno', reason: 'Contract')
@@ -74,7 +74,7 @@ important behaviour in the package.
 ## Verifying
 
 ```php
-$report = new Signet()->validate('/path/contract-signed.pdf');
+$report = (new Signet())->validate('/path/contract-signed.pdf');
 
 $report->isValid();      // every signature verifies against the bytes it covers
 $report->count();        // how many signatures the document carries
@@ -157,7 +157,7 @@ lines are archived at [/v2/](https://lsnepomuceno.github.io/signet-pdf/v2/) and
 
 | Package | PHP | Notes |
 |---|---|---|
-| **^3** | 8.4.1 – 8.5 | the current line, and what this page documents |
+| **^3** | 8.2 – 8.5 | the current line, and what this page documents. 3.0 required 8.4.1 |
 | **^2** | 8.4.1 – 8.5 | the previous line; [UPGRADE.md](UPGRADE.md) is the path across |
 | **^1** | 8.4.1 – 8.5 | archived; upgrading crosses 2.x first |
 
@@ -166,9 +166,12 @@ lines are archived at [/v2/](https://lsnepomuceno.github.io/signet-pdf/v2/) and
 needed only by the legacy certificate reader and by the default signature
 verifier, which can be swapped for one that starts no process.
 
-The floor is `8.4.1` rather than `8.4` because `symfony/process` 8.1.0 requires
-it, so a platform of 8.4.0 cannot resolve this package at all
-([`docs/decisions/0005-php-and-laravel-floor.md`](docs/decisions/0005-php-and-laravel-floor.md)).
+The floor is 8.2 because `tecnickcom/tc-lib-pdf-sign`, which builds the
+signature, has never supported anything older. **PHP 8.2 leaves security support
+on 2026-12-31**, so it is there for hosts that cannot move yet rather than as a
+recommendation. Composer resolves a different tree per PHP version: 8.2 gets
+Intervention Image 3, 8.3 and later get 4, and 8.4 and later get Symfony 8
+([`docs/decisions/0136-the-floor-is-php-8-2.md`](docs/decisions/0136-the-floor-is-php-8-2.md)).
 
 > Using Laravel? [`lsnepomuceno/laravel-a1-pdf-sign`](https://github.com/lsnepomuceno/laravel-a1-pdf-sign)
 > wraps a signing core with a service provider, a facade and Artisan commands.
@@ -201,7 +204,7 @@ Which test exercises which tool, and why, is in
 
 Patches are expected to come with tests. `composer check` runs everything CI
 runs: Pint, PHPStan at level max with no baseline, a dependency report, the
-manifest normaliser and the suite. Everything runs in Docker, because the floor is PHP 8.4.
+manifest normaliser and the suite. Everything runs in Docker, because the matrix spans PHP 8.2 to 8.5 and carries instruments a host does not.
 
 ```bash
 docker compose -f .docker/compose.yaml run --rm php composer check

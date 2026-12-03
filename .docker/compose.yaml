@@ -4,14 +4,18 @@
 #   docker compose -f .docker/compose.yaml run --rm php   vendor/bin/pest
 #   docker compose -f .docker/compose.yaml run --rm php85 composer check
 #
-# This is not an optional convenience. The package floor is PHP 8.4 and a
-# development host usually carries an older distribution PHP, so the container
-# is where the suite actually runs. Every verification instrument the gates
-# depend on (veraPDF, pyHanko, pdfsig, qpdf) lives in the image too.
+# This is not an optional convenience. The package supports PHP 8.2 to 8.5,
+# each version resolves a different dependency tree, and a development host
+# carries one of them at most, so the container is where the suite actually
+# runs (docs/decisions/0136-the-floor-is-php-8-2.md). Every verification
+# instrument the gates depend on (veraPDF, pyHanko, pdfsig, qpdf) lives in the
+# image too.
 #
-# The `php` service (8.4 by default) covers day-to-day work; php85 covers the
-# other end of the matrix. Each service keeps `vendor/` in its own named volume
-# so switching PHP versions does not invalidate the other install.
+# The `php` service (8.4 by default) covers day-to-day work; php82 is the floor
+# and the only service resolving Intervention Image 3 and Pest 3, php83 the only
+# one on Pest 4, and php85 the other end of the matrix. Each service keeps
+# `vendor/` in its own named volume so switching PHP versions does not
+# invalidate the other install.
 #
 # The project name is pinned. Compose derives it from the directory holding
 # this file, which is `.docker` here and `.docker` in laravel-a1-pdf-sign too,
@@ -32,6 +36,28 @@ x-php: &php
     COMPOSER_CACHE_DIR: /tmp/composer-cache
 
 services:
+  php82:
+    <<: *php
+    build:
+      context: ..
+      dockerfile: .docker/Dockerfile
+      args:
+        PHP_VERSION: "8.2"
+    volumes:
+      - ../:/app
+      - vendor-82:/app/vendor
+
+  php83:
+    <<: *php
+    build:
+      context: ..
+      dockerfile: .docker/Dockerfile
+      args:
+        PHP_VERSION: "8.3"
+    volumes:
+      - ../:/app
+      - vendor-83:/app/vendor
+
   php:
     <<: *php
     build:
@@ -55,5 +81,7 @@ services:
       - vendor-85:/app/vendor
 
 volumes:
+  vendor-82:
+  vendor-83:
   vendor-84:
   vendor-85:

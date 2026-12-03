@@ -27,7 +27,7 @@ use SensitiveParameter;
 final readonly class PemCertificateReader implements CertificateReader
 {
     /** ASN.1 SEQUENCE. Both a DER certificate and a PKCS#12 bundle open with it. */
-    private const string DER_PREFIX = "\x30";
+    private const DER_PREFIX = "\x30";
 
     public function __construct(private CertificateParser $parser) {}
 

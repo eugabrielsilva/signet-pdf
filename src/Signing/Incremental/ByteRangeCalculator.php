@@ -21,7 +21,7 @@ use LSNepomuceno\Signet\Validation\DerReader;
 final class ByteRangeCalculator
 {
     /** Fixed-width field, so a computed value can replace it byte for byte. */
-    public const string FIELD = '**********';
+    public const FIELD = '**********';
 
     /**
      * @param  DerReader  $der  Reads a structure by the length it declares

@@ -114,7 +114,7 @@ final class AddFieldCommand extends Command
         $placement = $this->placement($input);
 
         try {
-            new Signet()
+            (new Signet())
                 ->addSignatureField($pdf, self::argument($input, 'name'), $placement, $password)
                 ->save($target);
         } catch (Throwable $exception) {

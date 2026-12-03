@@ -294,7 +294,7 @@ $signature = $report->latest();
 
 $signature?->signaturePolicy?->oid;   // what the document says it kept to
 
-$conformance = new PolicyConformance()->check($report, $signature);
+$conformance = (new PolicyConformance())->check($report, $signature);
 
 $conformance->conforms();   // whether it kept to what it declared
 $conformance->policy;       // the policy, when it is one ITI published

@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-use Intervention\Image\Drivers\Gd\Driver as GdDriver;
-use Intervention\Image\ImageManager;
 use LSNepomuceno\Signet\Contracts\SealRenderer;
 use LSNepomuceno\Signet\Data\SealImage;
 use LSNepomuceno\Signet\Data\SealPlacement;
@@ -46,10 +44,15 @@ it('renders an opaque JPEG when transparency is turned off', function () {
         ->and($seal->isTransparent())->toBeFalse()
         ->and($seal->alpha)->toBeNull();
 
-    // The bytes must be a real image, not just non-empty.
-    $decoded = new ImageManager(driver: new GdDriver())->decode($seal->contents);
+    // The bytes must be a real image, not just non-empty. Read by GD directly
+    // rather than through Intervention, whose decoding entry point differs
+    // between the two majors this package accepts
+    // (docs/decisions/0136-the-floor-is-php-8-2.md).
+    $decoded = getimagesizefromstring($seal->contents);
 
-    expect($decoded->width())->toBe(590);
+    expect($decoded)->toBeArray()
+        ->and($decoded[0] ?? null)->toBe(590)
+        ->and($decoded['mime'] ?? null)->toBe('image/jpeg');
 });
 
 it('honours the configured font colour and size', function () {
@@ -66,7 +69,7 @@ it('embeds the seal as a JPEG passthrough, without re-encoding', function () {
     setConfig('seal.transparent', false);
 
     $seal = resolve(SealRenderer::class)->render(testCertificate());
-    $object = new SealAppearance()->imageObject(20, $seal);
+    $object = (new SealAppearance())->imageObject(20, $seal);
 
     expect($object)->toContain('/Subtype/Image')
         ->toContain('/Filter/DCTDecode')
@@ -75,7 +78,7 @@ it('embeds the seal as a JPEG passthrough, without re-encoding', function () {
         // The stream is the original JPEG, byte for byte.
         ->toContain($seal->contents)
         // Nothing to mask, so no /SMask even when a number is offered.
-        ->and(new SealAppearance()->imageObject(20, $seal, 21))->not->toContain('/SMask');
+        ->and((new SealAppearance())->imageObject(20, $seal, 21))->not->toContain('/SMask');
 });
 
 it('points a transparent seal at its soft mask', function () {
@@ -111,7 +114,7 @@ it('keeps the aspect ratio when no height is given', function () {
 it('uses an explicit height when one is given', function () {
     $seal = new SealImage('x', 600, 300);
 
-    [, $y1, , $y2] = new SealAppearance()->rectangle(
+    [, $y1, , $y2] = (new SealAppearance())->rectangle(
         new SealPlacement(width: 50, height: 80, y: 0),
         $seal,
     );

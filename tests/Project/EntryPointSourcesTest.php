@@ -167,7 +167,7 @@ it('never spills the document to disk on the bytes path', function () {
     $directory = sys_get_temp_dir() . '/signet-spill-' . bin2hex(random_bytes(8)) . '/';
     setConfig('temp_path', $directory);
 
-    $watched = new TempDirectory($directory)->path();
+    $watched = (new TempDirectory($directory))->path();
 
     // Non-vacuous on purpose: if the override did not reach the entry point,
     // the watched directory would stay empty whatever the code did, and the

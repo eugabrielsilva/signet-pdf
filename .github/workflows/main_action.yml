@@ -35,14 +35,20 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The floor is 8.4, for the constructs the codebase uses outright:
-        # `new Reader()->parse()` without wrapping parentheses, and typed class
-        # constants. 8.5 is the other end of the supported range.
+        # The floor is 8.2, set by tecnickcom/tc-lib-pdf-sign, which builds
+        # the CMS and has never supported anything older. 8.5 is the other end
+        # of the supported range.
+        #
+        # Every leg is load-bearing, because Composer resolves a different
+        # tree on each: 8.2 gets Intervention Image 3 and Pest 3, 8.3 gets
+        # Intervention 4 and Pest 4, and 8.4 and 8.5 get Symfony 8 and Pest 5.
+        # The 8.2 leg is the only place the 3.x seal branch executes
+        # (docs/decisions/0136-the-floor-is-php-8-2.md).
         #
         # There is no framework axis any more. That was the second dimension of
         # this matrix and the reason a cell could fail at `composer update`
         # before a test ran (docs/decisions/0005-php-and-laravel-floor.md).
-        php: [ '8.4', '8.5' ]
+        php: [ '8.2', '8.3', '8.4', '8.5' ]
 
     name: PHP ${{ matrix.php }}
 

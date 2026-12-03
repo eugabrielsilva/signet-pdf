@@ -103,7 +103,7 @@ final readonly class Signer extends BaseData
             validTo: is_int($parsed['validTo_time_t'] ?? null) ? $parsed['validTo_time_t'] : null,
             subject: $subject,
             issuer: $issuer,
-            icpBrasil: $pem === null ? null : new Reader()->read($pem),
+            icpBrasil: $pem === null ? null : (new Reader())->read($pem),
             keyAlgorithm: is_string($key['algorithm'] ?? null) ? $key['algorithm'] : null,
             keyBits: is_int($key['bits'] ?? null) ? $key['bits'] : null,
             keyUsage: self::extension($extensions, 'keyUsage'),

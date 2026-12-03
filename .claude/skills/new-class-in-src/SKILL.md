@@ -129,9 +129,10 @@ not a dependency added and justified afterwards.
 
 - `final readonly` by default; fluent setters returning `self`; named arguments
   at call sites.
-- No parentheses around `new` when chaining: `new Reader()->parse($der)`.
+- Parentheses around `new` when chaining: `(new Reader())->parse($der)`. The
+  floor is PHP 8.2, and the unwrapped form is 8.4.
 - `#[\SensitiveParameter]` on every password argument, `#[\Override]` where it
-  applies, typed class constants.
+  applies. No typed class constants: they are 8.3.
 - `@throws` docblocks maintained on every method that can throw.
 - PSR-4 autoloading is case-sensitive, and a wrong capital autoloads on macOS and
   fails in production. `InvalidX509PrivateKeyException` has a capital `X`.
@@ -139,10 +140,11 @@ not a dependency added and justified afterwards.
 
 ## Before it is done
 
-Run the gates in the container, because a development host usually carries an
-older PHP than the 8.4 floor:
+Run the gates in the container, on the floor as well as on the default, because
+8.2 resolves a different dependency tree:
 
 ```bash
+docker compose -f .docker/compose.yaml run --rm php82 composer check
 docker compose -f .docker/compose.yaml run --rm php composer check
 ```
 

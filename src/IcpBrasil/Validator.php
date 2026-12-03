@@ -29,7 +29,7 @@ use LSNepomuceno\Signet\IcpBrasil\Enums\OtherName;
 final readonly class Validator
 {
     /** Receita Federal §3.2.5: only A to Z and 0 to 9 in an otherName field. */
-    private const string ALPHABET = '/^[A-Z0-9]*$/';
+    private const ALPHABET = '/^[A-Z0-9]*$/';
 
     public function __construct(
         private Reader $reader = new Reader(),

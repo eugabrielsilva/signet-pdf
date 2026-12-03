@@ -1,7 +1,7 @@
 # Verifying signatures
 
 ```php
-$report = new Signet()->validate('/path/contract-signed.pdf');
+$report = (new Signet())->validate('/path/contract-signed.pdf');
 
 $report->isValid();       // every signature verifies against the bytes it covers
 $report->isSigned();      // the document carries at least one signature
@@ -58,7 +58,7 @@ ext-openssl, with no process at all, which is what makes validation possible on
 a host where `proc_open` is disabled:
 
 ```php
-new Signet(verifier: new NativeSignatureVerifier())->validate($path);
+(new Signet(verifier: new NativeSignatureVerifier()))->validate($path);
 ```
 
 It checks the signature over the signed attributes, the `message-digest`

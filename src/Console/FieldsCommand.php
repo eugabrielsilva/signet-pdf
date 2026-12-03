@@ -40,7 +40,7 @@ final class FieldsCommand extends Command
         $asJson = $input->getOption('json') === true;
 
         try {
-            $fields = new Signet()->signatureFields(self::argument($input, 'pdf'));
+            $fields = (new Signet())->signatureFields(self::argument($input, 'pdf'));
         } catch (Throwable $exception) {
             if ($asJson) {
                 $output->writeln((string) json_encode(['readable' => false, 'error' => $exception->getMessage()]));

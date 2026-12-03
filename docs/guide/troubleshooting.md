@@ -34,7 +34,7 @@ against the bytes they cover.
 answers the same questions through ext-openssl, with no process at all:
 
 ```php
-new Signet(verifier: new NativeSignatureVerifier())->validate($path);
+(new Signet(verifier: new NativeSignatureVerifier()))->validate($path);
 ```
 
 It is opt in rather than a fallback, because an environment change should not

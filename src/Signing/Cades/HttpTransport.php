@@ -167,7 +167,7 @@ final readonly class HttpTransport implements SignatureTransport
      *
      * @var list<int>
      */
-    private const array RETRYABLE = [0, 423, 425, 429, 500, 502, 503, 504, 507, 510];
+    private const RETRYABLE = [0, 423, 425, 429, 500, 502, 503, 504, 507, 510];
 
     /**
      * A client that retries transient failures.

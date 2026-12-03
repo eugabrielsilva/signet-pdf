@@ -7,7 +7,7 @@ Everything else is optional.
 ```php
 use LSNepomuceno\Signet\Signet;
 
-$signed = new Signet()->newSignature()
+$signed = (new Signet())->newSignature()
     ->certificate($pfxPath, $password)
     ->pdf($pdfPath)
     ->info(name: 'Lucas Nepomuceno', reason: 'Contract')

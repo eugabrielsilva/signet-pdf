@@ -37,7 +37,7 @@ function documentOfMegabytes(int $megabytes): string
     $payload = str_repeat('0123456789abcdef', intdiv($megabytes * 1024 * 1024, 16));
     $object = "{$document->size} 0 obj\n<</Length " . strlen($payload) . ">>\nstream\n{$payload}\nendstream\nendobj\n";
 
-    return $pdf . new RevisionWriter($reader)->objectRevision($pdf, $document, [$document->size => $object]);
+    return $pdf . (new RevisionWriter($reader))->objectRevision($pdf, $document, [$document->size => $object]);
 }
 
 /**
@@ -146,7 +146,7 @@ function largeDocumentAt(string $path, int $megabytes): int
     $object = "{$document->size} 0 obj\n<</Length " . strlen($payload) . ">>\nstream\n{$payload}\nendstream\nendobj\n";
     unset($payload);
 
-    $revision = new RevisionWriter($reader)->objectRevision($pdf, $document, [$document->size => $object]);
+    $revision = (new RevisionWriter($reader))->objectRevision($pdf, $document, [$document->size => $object]);
     unset($object);
 
     file_put_contents($path, $pdf);

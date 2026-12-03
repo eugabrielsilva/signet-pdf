@@ -16,7 +16,7 @@ The gates a change has to pass, and why each one is set where it is.
 |---|---|---|
 | Formatting | `laravel/pint`, `per` preset | `pint --test` |
 | Static analysis | PHPStan 2 + Larastan 3 + strict-rules + deprecation-rules | `level: max`, **no baseline** |
-| Tests | Pest 5 | green on PHP 8.4 and 8.5 against Laravel 13 |
+| Tests | Pest 3, 4 or 5, whichever the PHP version resolves | green on PHP 8.2, 8.3, 8.4 and 8.5 |
 | Architecture | Pest Arch, `tests/Project/ArchTest.php` | rules as tests |
 | Specification | `tests/Project/SpecTest.php` | every cited section resolves |
 | Type coverage | `pest-plugin-type-coverage` | `--min=100` |
@@ -538,7 +538,7 @@ not.
 
 | Job | Runs |
 |---|---|
-| `PHP 8.4 / 8.5` | the suite, plus a second pass against a live timestamp authority |
+| `PHP 8.2 / 8.3 / 8.4 / 8.5` | the suite, plus a second pass against a live timestamp authority |
 | `Code style and static analysis` | Pint, dependency analyser, `composer.json` formatting, PHPStan |
 
 There is no framework axis. It was the second dimension of this matrix and the
@@ -805,14 +805,14 @@ concluding anything from a `pdfsig` failure on a multi-signature file.
 
 ## Development environment
 
-The local floor is PHP 8.4 and the matrix reaches 8.5, so version-specific work
-goes through `.docker/`:
+The floor is PHP 8.2 and the matrix reaches 8.5, so version-specific work goes
+through `.docker/`:
 
 ```bash
 docker compose -f .docker/compose.yaml run --rm php85 composer check
 ```
 
-Services `php83`, `php` (8.4) and `php85`, each keeping `vendor/` in its own
+Services `php82`, `php83`, `php` (8.4) and `php85`, each keeping `vendor/` in its own
 named volume so switching versions does not invalidate the other install. The
 image ships `openssl`, `gd`, `imagick` and **`pcov`**, the last required by
 coverage and mutation and absent from the official images.
@@ -848,7 +848,7 @@ re-stages the result, so the formatting a contributor pushes is what CI expects.
 | Husky over CaptainHook/GrumPHP | Both install into `require-dev`, and therefore into the resolver the package must keep unblocked across Laravel majors. Husky lives in `package.json`, outside Composer entirely. |
 | Only Pint, not `composer check` | A pre-commit hook must be fast. PHPStan and the suite take minutes and belong in CI. |
 | Formats and re-stages rather than failing | Failing on a fixable difference makes the contributor run the fixer and commit again. Fixing it is the same outcome, one step earlier. |
-| Falls back to Docker | Pint requires PHP 8.2 and the package floor is 8.4; a maintainer on an older host still needs the hook to work. |
+| Falls back to Docker | Pint requires PHP 8.2, and a maintainer on an older host still needs the hook to work. |
 
 Node is **not** a dependency of the package: `package.json` is private and
 `export-ignore`d. A contributor without Node loses the hook and nothing else.
@@ -861,13 +861,18 @@ of bug**.
 - `#[\SensitiveParameter]` on every password argument, a security fix disguised
   as modernisation, one line per signature, keeping certificate passwords out of
   stack traces and logs.
-- `#[\Override]` on contract implementations: the compiler guarantees the
-  signature still matches.
-- Typed class constants, `final readonly` by default, enums carrying behaviour
-  instead of class constants.
+- `#[\Override]` on contract implementations: from 8.3 the compiler guarantees
+  the signature still matches, and on 8.2 the attribute is inert rather than an
+  error, because nothing resolves it.
+- `final readonly` by default, enums carrying behaviour instead of class
+  constants.
 
-Deliberately excluded: the pipe operator `|>` and `clone with`, which would
-require an 8.5 floor and cut every host still on 8.4.
+Deliberately excluded, because the floor is 8.2
+(docs/decisions/0136-the-floor-is-php-8-2.md): typed class constants (8.3),
+`new Reader()->parse()` without wrapping parentheses (8.4), property hooks and
+asymmetric visibility (8.4), and the pipe operator `|>` and `clone with` (8.5).
+`phpstan.neon` holds every file to 8.2 through `phpVersion`, and `pint.json`
+requires the parentheses, so none of them gets in by accident.
 
 ## Why `src/Support` is scored
 

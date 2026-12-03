@@ -46,7 +46,7 @@ it('reads the last store, not the first', function () {
 it('reads a nested VRI without stopping at the first closing marker', function () {
     // /VRI nests, so a reader that took the first ">>" would cut the store in
     // half and report no certificates at all.
-    $store = new SecurityStoreReader()->read(
+    $store = (new SecurityStoreReader())->read(
         "junk << /Type /DSS /VRI << /" . str_repeat('A', 40) . " 9 0 R >> /Certs [ 1 0 R 2 0 R ] /OCSPs [ 3 0 R ] >> trailing",
     );
 
@@ -57,13 +57,13 @@ it('reads a nested VRI without stopping at the first closing marker', function (
 });
 
 it('finds no store in a document that has none', function () {
-    expect(new SecurityStoreReader()->read(Files::read(resource('test.pdf'))))->toBeNull();
+    expect((new SecurityStoreReader())->read(Files::read(resource('test.pdf'))))->toBeNull();
 });
 
 it('reads a store nested three levels deep', function () {
     // The delimiter counting has to survive more than the one level /VRI needs,
     // because nothing stops a producer from nesting further.
-    $store = new SecurityStoreReader()->read(
+    $store = (new SecurityStoreReader())->read(
         'x << /Type /DSS /VRI << /' . str_repeat('B', 40) . ' << /Inner << /Deeper 1 0 R >> >> >> /Certs [ 4 0 R ] >> after',
     );
 
@@ -74,7 +74,7 @@ it('reads a store nested three levels deep', function () {
 it('stops at the end of the store, not at the end of the file', function () {
     // Whatever follows the dictionary must not be read into it: a /Certs array
     // belonging to something else would inflate the count.
-    $store = new SecurityStoreReader()->read(
+    $store = (new SecurityStoreReader())->read(
         'a << /Type /DSS /Certs [ 1 0 R ] >> then << /Certs [ 2 0 R 3 0 R 4 0 R ] >>',
     );
 
@@ -84,7 +84,7 @@ it('stops at the end of the store, not at the end of the file', function () {
 it('survives a store the file cuts off', function () {
     // A truncated document should answer with what it has rather than loop or
     // throw: the reader falls through to the remainder.
-    $store = new SecurityStoreReader()->read('<< /Type /DSS /Certs [ 1 0 R 2 0 R ]');
+    $store = (new SecurityStoreReader())->read('<< /Type /DSS /Certs [ 1 0 R 2 0 R ]');
 
     expect($store?->certificates)->toBe(2);
 });
@@ -100,7 +100,7 @@ it('counts an empty or malformed array as nothing', function () {
 it('normalises the VRI keys it reports', function () {
     // /VRI keys are hex and a producer may write them in either case, while
     // covers() compares against an uppercase sha1.
-    $store = new SecurityStoreReader()->read(
+    $store = (new SecurityStoreReader())->read(
         '<< /Type /DSS /VRI << /' . str_repeat('a', 40) . ' 9 0 R >> >>',
     );
 
@@ -108,7 +108,7 @@ it('normalises the VRI keys it reports', function () {
 });
 
 it('ignores VRI entries that are not signature keys', function () {
-    $store = new SecurityStoreReader()->read(
+    $store = (new SecurityStoreReader())->read(
         '<< /Type /DSS /VRI << /TooShort 1 0 R /' . str_repeat('C', 40) . ' 2 0 R >> >>',
     );
 
@@ -118,7 +118,7 @@ it('ignores VRI entries that are not signature keys', function () {
 it('reads the newest store when a document carries two', function () {
     // A document signed twice carries a store per revision, and the later one
     // supersedes the earlier (docs/spec/invariants.md).
-    $store = new SecurityStoreReader()->read(
+    $store = (new SecurityStoreReader())->read(
         '<< /Type /DSS /Certs [ 1 0 R ] >> ... << /Type /DSS /Certs [ 2 0 R 3 0 R ] /CRLs [ 4 0 R ] >>',
     );
 
@@ -154,7 +154,7 @@ it('reads the last placeholder, not the first', function () {
     $first = str_pad(bin2hex("\x30\x03\x04\x01\x41"), 32, '0');
     $last = str_pad(bin2hex("\x30\x03\x04\x01\x5a"), 32, '0');
 
-    expect(new ByteRangeCalculator()->lastContents("/Contents<{$first}> ... /Contents <{$last}>"))
+    expect((new ByteRangeCalculator())->lastContents("/Contents<{$first}> ... /Contents <{$last}>"))
         ->toBe("\x30\x03\x04\x01\x5a");
 });
 
@@ -162,7 +162,7 @@ it('reads nothing out of a placeholder nobody filled', function () {
     // An unsigned field carries all zeros, which is not a structure. Empty is
     // the honest answer, and it keeps the store from being keyed by a hash of
     // nothing.
-    expect(new ByteRangeCalculator()->lastContents('/Contents <' . str_repeat('0', 64) . '>'))->toBe('');
+    expect((new ByteRangeCalculator())->lastContents('/Contents <' . str_repeat('0', 64) . '>'))->toBe('');
 });
 
 it('keys the store by the /Contents as written, not by the CMS inside it', function () {
@@ -187,7 +187,7 @@ it('keys the store by the /Contents as written, not by the CMS inside it', funct
     preg_match_all('/\/Contents\s*<([0-9a-fA-F]*)>/', $signed, $found);
 
     $asWritten = (string) hex2bin($found[1][0]);
-    $cms = new LSNepomuceno\Signet\Validation\DerReader()->truncate($asWritten);
+    $cms = (new LSNepomuceno\Signet\Validation\DerReader())->truncate($asWritten);
 
     // The two are genuinely different here, or the assertion below proves
     // nothing: the placeholder is reserved wider than any CMS that fits it.

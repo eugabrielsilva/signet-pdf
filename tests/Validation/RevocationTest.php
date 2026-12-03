@@ -146,7 +146,7 @@ it('pulls the material out of a document security store', function () {
         ->and($material['crls'])->toBe([$crl]);
 
     // And read back through the checker, which is the whole point of reading it.
-    expect(new RevocationChecker()->status(
+    expect((new RevocationChecker())->status(
         PROBE_SERIAL,
         $material['ocsp'],
         $material['crls'],

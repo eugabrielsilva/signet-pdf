@@ -24,7 +24,7 @@ namespace LSNepomuceno\Signet\Support;
 final readonly class PngReader
 {
     /** The eight bytes every PNG starts with, RFC 2083 §3.1. */
-    private const string SIGNATURE = "\x89PNG\r\n\x1a\n";
+    private const SIGNATURE = "\x89PNG\r\n\x1a\n";
 
     public function __construct(
         private PdfFilters $filters = new PdfFilters(),

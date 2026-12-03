@@ -35,7 +35,7 @@ use SensitiveParameter;
  */
 final readonly class OpenSslCliCertificateReader implements CertificateReader
 {
-    private const string LEGACY_FLAG = '-legacy';
+    private const LEGACY_FLAG = '-legacy';
 
     public function __construct(
         private CertificateParser $parser,

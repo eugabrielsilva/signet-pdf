@@ -77,7 +77,7 @@ final class VerifyCommand extends Command
         }
 
         try {
-            $report = new Signet()->validate($path, $this->trustStore($input), $password);
+            $report = (new Signet())->validate($path, $this->trustStore($input), $password);
         } catch (Throwable $exception) {
             if ($asJson) {
                 $this->printJson($output, ['readable' => false, 'error' => $exception->getMessage()]);

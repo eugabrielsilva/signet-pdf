@@ -35,7 +35,7 @@ final readonly class StoreEntryWriter
     /**
      * How the emitter closes an object, and the only assumption made about it.
      */
-    private const string TERMINATOR = " >>\nendobj\n";
+    private const TERMINATOR = " >>\nendobj\n";
 
     /**
      * Writes the payloads and points both dictionaries at them.

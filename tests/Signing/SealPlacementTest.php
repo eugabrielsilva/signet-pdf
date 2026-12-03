@@ -206,11 +206,11 @@ it('answers which pages a placement applies to', function () {
         ->and($last->appliesTo(1, 3))->toBeFalse()
         ->and($first->appliesTo(1, 3))->toBeTrue()
         ->and($first->appliesTo(3, 3))->toBeFalse()
-        ->and(new SealPlacement(page: 2)->appliesTo(2, 3))->toBeTrue()
-        ->and(new SealPlacement(page: 2)->appliesTo(3, 3))->toBeFalse()
-        ->and(new SealPlacement(onEveryPage: true)->appliesTo(2, 3))->toBeTrue()
+        ->and((new SealPlacement(page: 2))->appliesTo(2, 3))->toBeTrue()
+        ->and((new SealPlacement(page: 2))->appliesTo(3, 3))->toBeFalse()
+        ->and((new SealPlacement(onEveryPage: true))->appliesTo(2, 3))->toBeTrue()
         // onEveryPage wins over a page that names one of them.
-        ->and(new SealPlacement(page: 1, onEveryPage: true)->appliesTo(3, 3))->toBeTrue();
+        ->and((new SealPlacement(page: 1, onEveryPage: true))->appliesTo(3, 3))->toBeTrue();
 });
 
 it('resolves a named page against the count, and leaves a numbered one alone', function () {
@@ -219,9 +219,9 @@ it('resolves a named page against the count, and leaves a numbered one alone', f
     expect(SealPage::First->of(7))->toBe(1)
         ->and(SealPage::Last->of(7))->toBe(7)
         ->and(SealPage::Last->of(1))->toBe(1)
-        ->and(new SealPlacement(page: SealPage::Last)->pageIn(4))->toBe(4)
-        ->and(new SealPlacement(page: SealPage::First)->pageIn(4))->toBe(1)
-        ->and(new SealPlacement(page: 2)->pageIn(4))->toBe(2);
+        ->and((new SealPlacement(page: SealPage::Last))->pageIn(4))->toBe(4)
+        ->and((new SealPlacement(page: SealPage::First))->pageIn(4))->toBe(1)
+        ->and((new SealPlacement(page: 2))->pageIn(4))->toBe(2);
 });
 
 it('puts the seal on the first page when the placement names it', function () {

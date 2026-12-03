@@ -84,7 +84,7 @@ it('replaces an existing /DSS rather than adding a second one', function () {
 it('emits the store keyed by the signature it vouches for', function () {
     $pon = 30;
 
-    $emitted = new Dss()->emit(
+    $emitted = (new Dss())->emit(
         ['certs' => ['DER-CERT'], 'ocsp' => ['DER-OCSP'], 'crls' => ['DER-CRL']],
         'SIGNATURE-CONTENTS',
         $pon,
@@ -216,7 +216,7 @@ it('refuses to extend an object the emitter did not shape as a dictionary', func
     // (docs/decisions/0132-the-store-carries-the-policy-artefacts.md). The
     // shape being relied on is checked, because the failure to avoid is a
     // store that looks written and is malformed.
-    new StoreEntryWriter()->apply(
+    (new StoreEntryWriter())->apply(
         [7 => "7 0 obj\n<< /Type /DSS >>"],
         7,
         [],
@@ -226,7 +226,7 @@ it('refuses to extend an object the emitter did not shape as a dictionary', func
 })->throws(InvalidPdfFileException::class, 'does not end as a dictionary');
 
 it('refuses to extend an object that is not there', function () {
-    new StoreEntryWriter()->apply(
+    (new StoreEntryWriter())->apply(
         [],
         7,
         [],
@@ -238,11 +238,11 @@ it('refuses to extend an object that is not there', function () {
 it('adds nothing at all when there is nothing to add', function () {
     $objects = [7 => "7 0 obj\n<< /Type /DSS >>\nendobj\n"];
 
-    expect(new StoreEntryWriter()->apply($objects, 7, [8], [], 9))->toBe($objects);
+    expect((new StoreEntryWriter())->apply($objects, 7, [8], [], 9))->toBe($objects);
 });
 
 it('numbers the entry streams above everything the emitter assigned', function () {
-    $objects = new StoreEntryWriter()->apply(
+    $objects = (new StoreEntryWriter())->apply(
         [
             7 => "7 0 obj\n<< /Type /VRI >>\nendobj\n",
             8 => "8 0 obj\n<< /Type /DSS /VRI << /AB 7 0 R >> >>\nendobj\n",
@@ -267,7 +267,7 @@ it('encrypts an entry stream the way the store encrypts every other one', functi
     // A stream in an encrypted document is encrypted under its own object
     // number (ISO 32000-1 §7.6.2), so an entry written in the clear would be
     // unreadable to every reader that decrypts the rest.
-    $objects = new StoreEntryWriter()->apply(
+    $objects = (new StoreEntryWriter())->apply(
         [4 => "4 0 obj\n<< /Type /DSS >>\nendobj\n"],
         4,
         [],
